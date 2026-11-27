@@ -78,7 +78,12 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 .tag{font-size:13px;color:var(--acc);display:block;margin-bottom:2px}
 
 .disc{margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
-.disc li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.disc li{list-style:none;border-bottom:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;text-decoration:none;color:inherit}
+a.drow:hover h3,a.drow:focus-visible h3{text-decoration:underline;text-underline-offset:6px}
+a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.scene:target,.yt:target,.spot:target,.ig:target{outline:2px solid var(--acc);outline-offset:4px}
+.disc li .drow.dim h3{opacity:.5}
 .disc ul{margin:0;padding:0}
 .disc h3{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;line-height:1}
 .disc p{margin:6px 0 0;color:var(--mut);font-size:15px;max-width:60ch}
@@ -229,21 +234,22 @@ const scenes=[
  {cls:'tall',src:'film1.mp4',poster:'film1.jpg',tag:'Edición de vídeo',title:'"Cada viernes"',meta:'Montaje vertical para redes'}
 ];
 const disc=[
- {n:'Filmmaking y edición',d:'Montaje, ritmo y rotulación para piezas audiovisuales y redes.',on:true},
- {n:'Música propia',d:'Producción, composición e interpretación como artista. También en Spotify.',on:true},
- {n:'Sonido para cine',d:'Captación, diseño sonoro y voces en off para cortometrajes.',on:true},
+ {n:'Filmmaking y edición',d:'Montaje, ritmo y rotulación para piezas audiovisuales y redes.',href:'#escena-1',cta:'Ver montaje ↑'},
+ {n:'Música propia',d:'Producción, composición e interpretación como G.Low.',href:'#spotify',cta:'Escuchar en Spotify ↑'},
+ {n:'Sonido para cine',d:'Captación, diseño sonoro y voces en off para cortometrajes.',href:'#cine',cta:'Ver tráiler ↑'},
+ {n:'Redes sociales',d:'Contenido en vídeo para Instagram: reels, directos y sesiones.',href:'#instagram',cta:'Ver vídeos ↑'},
  {n:'Mezclas, grabaciones y beats',d:'Grabación, mezcla y mastering de proyectos musicales.'},
  {n:'Fotografía',d:'Selección de fotografías.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sc=document.getElementById('scenes');
-sc.innerHTML=scenes.map((s,i)=>`<figure class="scene ${s.cls}"><div class="media"><video id="v${i}" preload="metadata" playsinline poster="${s.poster}"><source src="${s.src}" type="video/mp4"></video><button class="play" type="button" data-v="v${i}" aria-label="Reproducir ${esc(s.title)}"><i></i></button></div><figcaption><div><span class="tag">${esc(s.tag)}</span><b>${esc(s.title)}</b></div><span>${esc(s.meta)}</span></figcaption></figure>`).join('');
+sc.innerHTML=scenes.map((s,i)=>`<figure class="scene ${s.cls}" id="escena-${i}"><div class="media"><video id="v${i}" preload="metadata" playsinline poster="${s.poster}"><source src="${s.src}" type="video/mp4"></video><button class="play" type="button" data-v="v${i}" aria-label="Reproducir ${esc(s.title)}"><i></i></button></div><figcaption><div><span class="tag">${esc(s.tag)}</span><b>${esc(s.title)}</b></div><span>${esc(s.meta)}</span></figcaption></figure>`).join('');
 sc.addEventListener('click',e=>{
   const b=e.target.closest('.play');if(!b)return;
   for(const v of sc.querySelectorAll('video'))if(v.id!==b.dataset.v)v.pause();
   const v=document.getElementById(b.dataset.v);v.controls=true;b.remove();v.play().catch(()=>{});
 });
-document.getElementById('disc').innerHTML=disc.map(d=>`<li><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state${d.on?' on':''}">${d.on?'Ver arriba':'Próximamente'}</span></li>`).join('');
+document.getElementById('disc').innerHTML=disc.map(d=>d.href?`<li><a class="drow" href="${d.href}"><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state on">${esc(d.cta)}</span></a></li>`:`<li><div class="drow dim"><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state">Próximamente</span></div></li>`).join('');
 
 const igPosts=['https://www.instagram.com/p/DfHoMU2CDnb/','https://www.instagram.com/p/DSKatPlDEBY/','https://www.instagram.com/p/DRuNey8DP6m/','https://www.instagram.com/p/DP4R2TqDQWq/','https://www.instagram.com/p/DNEeSPdNdMl/','https://www.instagram.com/p/DNBTRVbNSxv/','https://www.instagram.com/reel/Db3TzY3Na5G/','https://www.instagram.com/reel/Der7x2Eu3uV/','https://www.instagram.com/reel/Dewl5dluiKX/','https://www.instagram.com/reel/DaDPGh_tnBi/','https://www.instagram.com/reel/DXaIvrYDuJB/','https://www.instagram.com/reel/DXEIhi7DRBl/','https://www.instagram.com/reel/DVlZfG-DGUF/','https://www.instagram.com/reel/DU1Pi3RjsPa/'];
 const igHtml=u=>`<div class="igitem"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote></div>`;
