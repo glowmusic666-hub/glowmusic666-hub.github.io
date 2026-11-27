@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Herrera · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cinematográfico, sobrio, seguro; poco texto y mucha imagen.
+IDEA: la web se comporta como una película: secuencia de apertura, escenas (trabajos) y créditos finales (CV).
+PICTURE: plano a pantalla completa de su directo, en bucle y oscurecido, con el título encima.
+COLOUR and TYPE: negro de sala, blanco cálido, gris de pantalla; Anton para títulos de cartel + Inter.
+LAYOUT: apertura a pantalla completa, escenas en rejilla grande, créditos centrados, plano final de contacto.
+*/
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#121214;--ink:#f1efea;--mut:#9a9893;--line:#26262a;--acc:#e8e2d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;line-height:.95;letter-spacing:.005em}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:24px;padding:16px max(5vw,16px);transition:background .3s}
+nav.solid{background:rgba(10,10,11,.88);backdrop-filter:blur(10px)}
+nav .brand{font-family:Anton,Impact,sans-serif;font-size:20px;margin-right:auto;text-decoration:none}
+nav .lk{display:flex;gap:22px;flex-wrap:wrap}
+nav .lk a{text-decoration:none;font-size:14px;color:#d8d6d0;padding:8px 0}
+nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){nav .lk{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.15) 35%,rgba(10,10,11,.75) 72%,var(--bg) 100%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(64px,14vw,200px);text-transform:uppercase}
+.hero .sub{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:clamp(16px,1.6vw,19px);color:#dedbd4}
+.hero .sub span+span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mut);margin:0 14px 3px 0;vertical-align:middle}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(241,239,234,.45);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.scrollcue{position:absolute;right:max(5vw,16px);bottom:clamp(40px,7vh,80px);z-index:1;font-size:13px;color:var(--mut);writing-mode:vertical-rl}
+@media(max-width:640px){.scrollcue{display:none}}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.intro img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(1) contrast(1.05)}
+.intro p.big{font-size:clamp(22px,2.6vw,32px);line-height:1.3;margin:0 0 20px;max-width:30ch}
+.intro p{color:#c9c6bf;max-width:62ch;margin:0 0 12px}
+
+/* SCENES */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase}
+.head p{color:var(--mut);margin:0;max-width:40ch}
+.scenes{display:grid;align-items:start;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.scene{margin:0;position:relative;background:var(--bg2);border-radius:4px;overflow:hidden}
+.scene .media{position:relative;background:#000;cursor:pointer}
+.scene video{display:block;width:100%;height:100%;object-fit:cover}
+.scene.wide .media{aspect-ratio:16/9}
+.scene.tall .media{aspect-ratio:9/16;max-height:78vh;margin:0 auto}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6));border:0;color:#fff;cursor:pointer;width:100%;font:inherit}
+.play i{width:72px;height:72px;border-radius:50%;background:rgba(241,239,234,.92);display:grid;place-items:center;transition:transform .25s}
+.play i::after{content:"";border-left:20px solid #0a0a0b;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.play:hover i,.play:focus-visible i{transform:scale(1.08)}
+.play:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.scene figcaption{padding:16px 18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.scene figcaption b{font-weight:600;font-size:17px}
+.scene figcaption span{color:var(--mut);font-size:14px}
+.tag{font-size:13px;color:var(--acc);display:block;margin-bottom:2px}
+
+.disc{margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.disc li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.disc ul{margin:0;padding:0}
+.disc h3{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;line-height:1}
+.disc p{margin:6px 0 0;color:var(--mut);font-size:15px;max-width:60ch}
+.state{font-size:13px;white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--mut)}
+.state.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+
+/* CREDITS */
+.credits{background:#000;text-align:center}
+.credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
+.blk{max-width:760px;margin:0 auto clamp(40px,6vw,72px)}
+.blk>span{display:block;color:var(--mut);font-size:14px;margin-bottom:18px}
+.role{margin-bottom:28px}
+.role h3{font-size:clamp(20px,2.4vw,26px);font-weight:600;line-height:1.2}
+.role .who{color:var(--acc);margin:6px 0 8px;font-size:15px}
+.role .who em{font-style:normal;color:var(--mut);white-space:nowrap}
+.role p{color:#bdbab3;margin:0 auto;max-width:56ch;font-size:15px}
+.pairs{display:grid;gap:10px}
+.pairs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;font-size:16px}
+.pairs div span:first-child{text-align:right;color:var(--mut)}
+.pairs div span:last-child{text-align:left}
+@media(max-width:600px){.pairs div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.pairs div span:first-child,.pairs div span:last-child{text-align:center}.pairs div{margin-bottom:8px}}
+
+/* CONTACT */
+.end{min-height:80svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.end h2{font-size:clamp(56px,11vw,160px);text-transform:uppercase}
+.end p{color:var(--mut);margin:16px auto 28px;max-width:44ch}
+.end .cta{justify-content:center}
+.end .mail{display:block;font-size:clamp(18px,2.6vw,28px);margin-top:28px;text-decoration:none;border-bottom:1px solid var(--line);display:inline-block;padding-bottom:4px}
+footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+
+@media(max-width:860px){.scenes{grid-template-columns:minmax(0,1fr)}.scene.tall .media{max-width:420px}}
+@media(max-width:600px){.hero .sub{flex-direction:column;gap:2px}.hero .sub span+span::before{display:none}.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-width:200px}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Principal">
+  <a class="brand" href="#inicio">PEDRO HERRERA</a>
+  <div class="lk"><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
+</nav>
+
+<header class="hero" id="inicio">
+  <img class="poster" src="hero.jpg" alt="">
+  <video id="bg" autoplay muted loop playsinline poster="hero.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
+  <div class="in">
+    <h1 class="disp">Pedro<br>Herrera</h1>
+    <div class="sub"><span>Ingeniero de Telecomunicaciones</span><span>Comunicación Audiovisual</span><span>Sonido · Imagen · Música</span></div>
+    <div class="cta"><a class="btn fill" href="#trabajos">Ver trabajos</a><a class="btn" href="#cv">Trayectoria</a></div>
+  </div>
+  <span class="scrollcue" aria-hidden="true">Desliza ↓</span>
+</header>
+
+<section class="band" id="trabajos">
+  <div class="wrap">
+    <div class="head"><h2 class="disp">Trabajos</h2><p>Una selección de lo que hago detrás y delante de la cámara y la mesa de mezclas.</p></div>
+    <div class="scenes" id="scenes"></div>
+    <div class="disc"><ul id="disc"></ul></div>
+  </div>
+</section>
+
+<section class="band" id="sobre-mi" style="padding-top:0">
+  <div class="wrap intro">
+    <img src="pedro.jpg" alt="Retrato de Pedro Herrera">
+    <div>
+      <p class="big">Me muevo entre la técnica y la creatividad: integro sistemas audiovisuales, grabo, mezclo y edito.</p>
+      <p>Soy graduado en Telecomunicaciones y en Comunicación Audiovisual por la Universitat Politècnica de València. He trabajado como ingeniero de integración audiovisual en Nunsys, donde llevé la puesta en marcha de la cartelería digital del Roig Arena, y en estudio con proyectos de cine, música y contenido para redes.</p>
+      <p>Me encanta explicar las cosas de forma sencilla y acompañar a clientes y artistas sin perfil técnico, con un trato cercano y paciente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band credits" id="cv">
+  <h2 class="disp">Trayectoria</h2>
+
+  <div class="blk"><span>Experiencia</span>
+    <div class="role"><h3>Ingeniero de integración audiovisual</h3><div class="who">Nunsys <em>· Jun 2025 – Jun 2026</em></div><p>Ingeniero de campo y preventa: asesoramiento técnico a clientes, configuración de equipos y resolución de incidencias.</p></div>
+    <div class="role"><h3>Responsable de integración de cartelería digital · Roig Arena</h3><div class="who">Nunsys <em>· Jun 2025 – Oct 2025</em></div><p>Puesta en marcha de la cartelería digital del Roig Arena: configuración de pantallas y sistemas de vídeo, coordinación con varios equipos y plazos ajustados.</p></div>
+    <div class="role"><h3>Ingeniero de sonido en estudio</h3><div class="who">Cine y música</div><p>Cortometrajes, voces en off para redes y estudios sobre captación y tratamiento del sonido. Grabación, mezcla y mastering con Ableton y otros DAW, explicando el proceso a artistas sin perfil técnico.</p></div>
+  </div>
+
+  <div class="blk"><span>Formación</span>
+    <div class="pairs">
+      <div><span>Grado en Telecomunicaciones</span><span>Universitat Politècnica de València</span></div>
+      <div><span>Grado en Comunicación Audiovisual</span><span>Universitat Politècnica de València</span></div>
+      <div><span>Competencias digitales aplicadas al sonido cinematográfico</span><span>ESCAC</span></div>
+    </div>
+  </div>
+
+  <div class="blk"><span>Herramientas</span>
+    <div class="pairs">
+      <div><span>Audio</span><span>Ableton Live y otros DAW</span></div>
+      <div><span>Vídeo</span><span>Adobe, DaVinci Resolve, CapCut</span></div>
+      <div><span>Sistemas</span><span>Dispositivos, redes y sistemas audiovisuales</span></div>
+    </div>
+  </div>
+
+  <div class="blk" style="margin-bottom:0"><span>Idiomas</span>
+    <div class="pairs">
+      <div><span>Español · Valenciano</span><span>Nativo</span></div>
+      <div><span>Inglés</span><span>B1 (UPV)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end" id="contacto">
+  <div>
+    <h2 class="disp">Hablemos</h2>
+    <p>Disponible para proyectos de integración audiovisual, sonido, edición y producción musical.</p>
+    <div class="cta"><button class="btn fill" id="copy" type="button">Copiar email</button><a class="btn" href="https://www.instagram.com/pedrito_low/">Instagram @pedrito_low</a></div>
+    <a class="mail" href="mailto:pedro10llobat@gmail.com">pedro10llobat@gmail.com</a>
+  </div>
+</section>
+<footer><span>© 2026 Pedro Herrera</span><span>Valencia</span></footer>
+
+<script>
+{
+const scenes=[
+ {cls:'wide',src:'musica1.mp4',poster:'musica1.jpg',tag:'Música propia',title:'G-low · Sesión en directo',meta:'Interpretación y producción'},
+ {cls:'tall',src:'film1.mp4',poster:'film1.jpg',tag:'Edición de vídeo',title:'"Cada viernes"',meta:'Montaje vertical para redes'}
+];
+const disc=[
+ {n:'Filmmaking y edición',d:'Montaje, ritmo y rotulación para piezas audiovisuales y redes.',on:true},
+ {n:'Música propia',d:'Producción, composición e interpretación como artista.',on:true},
+ {n:'Sonido para cine',d:'Captación, diseño sonoro y voces en off para cortometrajes.'},
+ {n:'Mezclas, grabaciones y beats',d:'Grabación, mezcla y mastering de proyectos musicales.'},
+ {n:'Fotografía',d:'Selección de fotografías.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sc=document.getElementById('scenes');
+sc.innerHTML=scenes.map((s,i)=>`<figure class="scene ${s.cls}"><div class="media"><video id="v${i}" preload="metadata" playsinline poster="${s.poster}"><source src="${s.src}" type="video/mp4"></video><button class="play" type="button" data-v="v${i}" aria-label="Reproducir ${esc(s.title)}"><i></i></button></div><figcaption><div><span class="tag">${esc(s.tag)}</span><b>${esc(s.title)}</b></div><span>${esc(s.meta)}</span></figcaption></figure>`).join('');
+sc.addEventListener('click',e=>{
+  const b=e.target.closest('.play');if(!b)return;
+  for(const v of sc.querySelectorAll('video'))if(v.id!==b.dataset.v)v.pause();
+  const v=document.getElementById(b.dataset.v);v.controls=true;b.remove();v.play().catch(()=>{});
+});
+document.getElementById('disc').innerHTML=disc.map(d=>`<li><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state${d.on?' on':''}">${d.on?'Ver arriba':'Próximamente'}</span></li>`).join('');
+
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const bg=document.getElementById('bg');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){bg.removeAttribute('autoplay');bg.pause()}
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pedro10llobat@gmail.com');cp.textContent='¡Copiado!'}catch(e){cp.textContent='pedro10llobat@gmail.com'}setTimeout(()=>cp.textContent='Copiar email',2500)});
+}
+</script>
+</body>
+</html>
