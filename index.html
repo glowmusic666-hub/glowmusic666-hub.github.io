@@ -93,8 +93,8 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 .ig{margin-top:clamp(14px,2vw,24px);background:var(--bg2);border-radius:4px;padding:clamp(18px,3vw,32px)}
 .ig .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .ig h3{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,48px);text-transform:uppercase;line-height:1}
-.iggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;justify-items:center}
-.igitem{width:100%;max-width:420px}.igitem[hidden]{display:none}
+.iggrid{columns:3 300px;column-gap:20px}
+.igitem{break-inside:avoid;margin:0 auto 20px;max-width:420px;width:100%;display:block}
 .iggrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:420px!important}
 /* CREDITS */
 .credits{background:#000;text-align:center}
@@ -238,8 +238,11 @@ sc.addEventListener('click',e=>{
 document.getElementById('disc').innerHTML=disc.map(d=>`<li><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state${d.on?' on':''}">${d.on?'Ver arriba':'Próximamente'}</span></li>`).join('');
 
 const igPosts=['https://www.instagram.com/p/DfHoMU2CDnb/','https://www.instagram.com/p/DSKatPlDEBY/','https://www.instagram.com/p/DRuNey8DP6m/','https://www.instagram.com/p/DP4R2TqDQWq/','https://www.instagram.com/p/DNEeSPdNdMl/','https://www.instagram.com/p/DNBTRVbNSxv/','https://www.instagram.com/reel/Db3TzY3Na5G/','https://www.instagram.com/reel/Der7x2Eu3uV/','https://www.instagram.com/reel/Dewl5dluiKX/','https://www.instagram.com/reel/DaDPGh_tnBi/','https://www.instagram.com/reel/DXaIvrYDuJB/','https://www.instagram.com/reel/DXEIhi7DRBl/','https://www.instagram.com/reel/DVlZfG-DGUF/','https://www.instagram.com/reel/DU1Pi3RjsPa/'];
-document.getElementById('iggrid').innerHTML=igPosts.map((u,i)=>`<div class="igitem"${i>=6?' hidden':''}><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote></div>`).join('');
-const more=document.getElementById('igmore');more.hidden=igPosts.length<=6;more.addEventListener('click',()=>{for(const d of document.querySelectorAll('.igitem[hidden]'))d.hidden=false;more.hidden=true;if(window.instgrm)window.instgrm.Embeds.process()});
+const igHtml=u=>`<div class="igitem"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote></div>`;
+const igGrid=document.getElementById('iggrid');
+igGrid.innerHTML=igPosts.slice(0,6).map(igHtml).join('');
+const more=document.getElementById('igmore');more.hidden=igPosts.length<=6;
+more.addEventListener('click',()=>{igGrid.insertAdjacentHTML('beforeend',igPosts.slice(6).map(igHtml).join(''));more.hidden=true;if(window.instgrm)window.instgrm.Embeds.process()});
 const igs=document.createElement('script');igs.async=true;igs.src='https://www.instagram.com/embed.js';document.body.appendChild(igs);
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
