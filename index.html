@@ -90,6 +90,11 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 .spot p{color:var(--mut);margin:10px 0 18px;max-width:36ch}
 .spot iframe{width:100%;height:352px;border:0;border-radius:12px;display:block}
 @media(max-width:860px){.spot{grid-template-columns:minmax(0,1fr)}}
+.ig{margin-top:clamp(14px,2vw,24px);background:var(--bg2);border-radius:4px;padding:clamp(18px,3vw,32px)}
+.ig .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ig h3{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,48px);text-transform:uppercase;line-height:1}
+.iggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;justify-items:center}
+.iggrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:420px!important}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -144,6 +149,10 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
     <div class="spot" id="spotify">
       <div><span class="tag">Música propia</span><h3>Escúchame en Spotify</h3><p>Mis temas como artista, directamente desde Spotify.</p><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Abrir en Spotify</a></div>
       <iframe title="Pedro Herrera en Spotify" src="https://open.spotify.com/embed/artist/6TgwoxZvjwFHM1Jhz2fypK?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="ig" id="instagram">
+      <div class="top"><div><span class="tag">Instagram</span><h3>En redes</h3></div><a class="btn" href="https://www.instagram.com/pedrito_low/">Ver perfil @pedrito_low</a></div>
+      <div class="iggrid" id="iggrid"></div>
     </div>
     <div class="disc"><ul id="disc"></ul></div>
   </div>
@@ -226,6 +235,9 @@ sc.addEventListener('click',e=>{
 });
 document.getElementById('disc').innerHTML=disc.map(d=>`<li><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state${d.on?' on':''}">${d.on?'Ver arriba':'Próximamente'}</span></li>`).join('');
 
+const igPosts=['https://www.instagram.com/p/DfHoMU2CDnb/'];
+document.getElementById('iggrid').innerHTML=igPosts.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote>`).join('');
+const igs=document.createElement('script');igs.async=true;igs.src='https://www.instagram.com/embed.js';document.body.appendChild(igs);
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
