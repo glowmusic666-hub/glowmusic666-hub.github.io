@@ -165,10 +165,10 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
       <div><span class="tag">Música propia</span><h3>Escúchame en Spotify</h3><p>Mis temas como artista, directamente desde Spotify.</p><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Abrir en Spotify</a></div>
       <iframe title="Pedro Herrera en Spotify" src="https://open.spotify.com/embed/artist/6TgwoxZvjwFHM1Jhz2fypK?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
-    <div class="ig" id="instagram">
-      <div class="top"><div><span class="tag">Instagram</span><h3>En redes</h3></div><a class="btn" href="https://www.instagram.com/pedrito_low/">Ver perfil @pedrito_low</a></div>
-      <div class="iggrid" id="iggrid"></div>
-      <div style="text-align:center;margin-top:8px"><a class="btn fill" href="https://www.instagram.com/pedrito_low/">Ver más en Instagram →</a></div>
+    <div class="ig" id="redes">
+      <div class="top" style="margin:0"><div><span class="tag">Redes sociales</span><h3>Sígueme</h3></div>
+        <div class="cta" style="margin:0"><a class="btn fill" href="https://www.instagram.com/pedrito_low/">Instagram · @pedrito_low</a><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Spotify · G.Low</a></div>
+      </div>
     </div>
     <div class="disc"><ul id="disc"></ul></div>
   </div>
@@ -238,7 +238,7 @@ const disc=[
  {n:'Filmmaking y edición',d:'Montaje, ritmo y rotulación para piezas audiovisuales y redes.',href:'#escena-1',cta:'Ver montaje ↑'},
  {n:'Música propia',d:'Producción, composición e interpretación como G.Low.',href:'#spotify',cta:'Escuchar en Spotify ↑'},
  {n:'Sonido para cine',d:'Captación, diseño sonoro y voces en off para cortometrajes.',href:'#cine',cta:'Ver tráiler ↑'},
- {n:'Redes sociales',d:'Contenido en vídeo para Instagram: reels, directos y sesiones.',href:'#instagram',cta:'Ver vídeos ↑'},
+ {n:'Redes sociales',d:'Contenido en vídeo para Instagram: reels, directos y sesiones.',href:'https://www.instagram.com/pedrito_low/',cta:'Ver en Instagram ↗'},
  {n:'Mezclas, grabaciones y beats',d:'Grabación, mezcla y mastering de proyectos musicales.'},
  {n:'Fotografía',d:'Selección de fotografías.'}
 ];
@@ -252,11 +252,7 @@ sc.addEventListener('click',e=>{
 });
 document.getElementById('disc').innerHTML=disc.map(d=>d.href?`<li><a class="drow" href="${d.href}"><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state on">${esc(d.cta)}</span></a></li>`:`<li><div class="drow dim"><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state">Próximamente</span></div></li>`).join('');
 
-const igPosts=['https://www.instagram.com/p/DR9X0AYjYrO/','https://www.instagram.com/reel/DVlZfG-DGUF/','https://www.instagram.com/reel/DfpG26PO2WR/'];
-const igHtml=u=>`<div class="igitem"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote></div>`;
-const igGrid=document.getElementById('iggrid');
-igGrid.innerHTML=igPosts.map(igHtml).join('');
-const igs=document.createElement('script');igs.async=true;igs.src='https://www.instagram.com/embed.js';document.body.appendChild(igs);
+
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
