@@ -64,14 +64,14 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 .scenes{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}
 .scene.yt16 .media{aspect-ratio:16/9;cursor:auto}.scene.yt16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.scene.tall{align-self:stretch;display:flex;flex-direction:column}.scene.tall .media{flex:1 1 0;min-height:0;aspect-ratio:auto}.scene.tall video{position:absolute;inset:0;object-fit:contain}
+.scene.tall{align-self:stretch;display:flex;flex-direction:column}.scene.tall .media{flex:1 1 0;min-height:0;aspect-ratio:auto}.scene.tall .media{overflow:hidden}.scene.tall .bd{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.45);transform:scale(1.1)}.scene.tall video{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;z-index:1}.scene.tall .play{z-index:2}
 .sec+.sec{margin-top:clamp(64px,9vw,120px)}
 .scene figcaption small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .scene{margin:0;position:relative;background:var(--bg2);border-radius:4px;overflow:hidden}
 .scene .media{position:relative;background:#000;cursor:pointer}
 .scene video{display:block;width:100%;height:100%;object-fit:cover}
 .scene.wide .media{aspect-ratio:16/9}
-.scene.tall .media{aspect-ratio:9/16;max-height:78vh;margin:0 auto}
+
 .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6));border:0;color:#fff;cursor:pointer;width:100%;font:inherit}
 .play i{width:72px;height:72px;border-radius:50%;background:rgba(241,239,234,.92);display:grid;place-items:center;transition:transform .25s}
 .play i::after{content:"";border-left:20px solid #0a0a0b;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
@@ -135,7 +135,7 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .end .mail{display:block;font-size:clamp(18px,2.6vw,28px);margin-top:28px;text-decoration:none;border-bottom:1px solid var(--line);display:inline-block;padding-bottom:4px}
 footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
 
-@media(max-width:860px){.s8,.s6,.s4{grid-column:span 12}.scene.tall{display:block}.scene.tall .media{flex:none;aspect-ratio:9/16;max-height:80vh}}
+@media(max-width:860px){.s8,.s6,.s4{grid-column:span 12}.scene.tall{display:block}.scene.tall video{inset:0;width:100%;height:100%}.scene.tall .media{flex:none;aspect-ratio:9/16;max-height:80vh}}
 @media(max-width:600px){.hero .sub{flex-direction:column;gap:2px}.hero .sub span+span::before{display:none}.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-width:200px}}
 </style>
 </head>
@@ -259,7 +259,7 @@ const works=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let vi=0;
 for(const box of document.querySelectorAll('.scenes[data-g]')){
-  box.innerHTML=works.filter(w=>w.g===box.dataset.g).map(w=>{const id='v'+(vi++);if(w.yt)return `<figure class="scene ${w.c}"><div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;return `<figure class="scene ${w.c}"><div class="media"><video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`}).join('');
+  box.innerHTML=works.filter(w=>w.g===box.dataset.g).map(w=>{const id='v'+(vi++);if(w.yt)return `<figure class="scene ${w.c}"><div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;return `<figure class="scene ${w.c}"><div class="media">${w.c.includes('tall')?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`}).join('');
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.play');if(!b)return;
