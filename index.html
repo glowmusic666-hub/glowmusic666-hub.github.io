@@ -94,6 +94,7 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 .ig .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .ig h3{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,48px);text-transform:uppercase;line-height:1}
 .iggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;justify-items:center}
+.igitem{width:100%;max-width:420px}.igitem[hidden]{display:none}
 .iggrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:420px!important}
 /* CREDITS */
 .credits{background:#000;text-align:center}
@@ -153,6 +154,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
     <div class="ig" id="instagram">
       <div class="top"><div><span class="tag">Instagram</span><h3>En redes</h3></div><a class="btn" href="https://www.instagram.com/pedrito_low/">Ver perfil @pedrito_low</a></div>
       <div class="iggrid" id="iggrid"></div>
+      <div style="text-align:center;margin-top:24px"><button class="btn" id="igmore" type="button" hidden>Ver más vídeos</button></div>
     </div>
     <div class="disc"><ul id="disc"></ul></div>
   </div>
@@ -235,8 +237,9 @@ sc.addEventListener('click',e=>{
 });
 document.getElementById('disc').innerHTML=disc.map(d=>`<li><div><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div><span class="state${d.on?' on':''}">${d.on?'Ver arriba':'Próximamente'}</span></li>`).join('');
 
-const igPosts=['https://www.instagram.com/p/DfHoMU2CDnb/'];
-document.getElementById('iggrid').innerHTML=igPosts.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote>`).join('');
+const igPosts=['https://www.instagram.com/p/DfHoMU2CDnb/','https://www.instagram.com/p/DSKatPlDEBY/','https://www.instagram.com/p/DRuNey8DP6m/','https://www.instagram.com/p/DP4R2TqDQWq/','https://www.instagram.com/p/DNEeSPdNdMl/','https://www.instagram.com/p/DNBTRVbNSxv/','https://www.instagram.com/reel/Db3TzY3Na5G/','https://www.instagram.com/reel/Der7x2Eu3uV/','https://www.instagram.com/reel/Dewl5dluiKX/','https://www.instagram.com/reel/DaDPGh_tnBi/','https://www.instagram.com/reel/DXaIvrYDuJB/','https://www.instagram.com/reel/DXEIhi7DRBl/','https://www.instagram.com/reel/DVlZfG-DGUF/','https://www.instagram.com/reel/DU1Pi3RjsPa/'];
+document.getElementById('iggrid').innerHTML=igPosts.map((u,i)=>`<div class="igitem"${i>=6?' hidden':''}><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(u)}">Ver esta publicación en Instagram</a></blockquote></div>`).join('');
+const more=document.getElementById('igmore');more.hidden=igPosts.length<=6;more.addEventListener('click',()=>{for(const d of document.querySelectorAll('.igitem[hidden]'))d.hidden=false;more.hidden=true;if(window.instgrm)window.instgrm.Embeds.process()});
 const igs=document.createElement('script');igs.async=true;igs.src='https://www.instagram.com/embed.js';document.body.appendChild(igs);
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
