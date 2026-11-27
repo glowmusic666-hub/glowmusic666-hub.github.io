@@ -96,6 +96,11 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 .iggrid{columns:3 300px;column-gap:20px}
 .igitem{break-inside:avoid;margin:0 auto 20px;max-width:420px;width:100%;display:block}
 .iggrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:420px!important}
+.yt{margin-top:clamp(14px,2vw,24px);background:var(--bg2);border-radius:4px;overflow:hidden}
+.yt .frame{position:relative;aspect-ratio:16/9;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt figcaption{padding:16px 18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.yt figcaption b{font-weight:600;font-size:17px}.yt figcaption span{color:var(--mut);font-size:14px}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -147,6 +152,10 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
   <div class="wrap">
     <div class="head"><h2 class="disp">Trabajos</h2><p>Una selección de lo que hago detrás y delante de la cámara y la mesa de mezclas.</p></div>
     <div class="scenes" id="scenes"></div>
+    <figure class="yt" id="cine" style="margin:clamp(14px,2vw,24px) 0 0">
+      <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/jff4FdhzW78?rel=0" title="Por si te has olvidado · Tráiler oficial" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption><div><span class="tag">Sonido para cine</span><b>Por si te has olvidado (2025) · Tráiler oficial</b></div><span>Cortometraje dirigido por Pau Llopis Terrén</span></figcaption>
+    </figure>
     <div class="spot" id="spotify">
       <div><span class="tag">Música propia</span><h3>Escúchame en Spotify</h3><p>Mis temas como artista, directamente desde Spotify.</p><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Abrir en Spotify</a></div>
       <iframe title="Pedro Herrera en Spotify" src="https://open.spotify.com/embed/artist/6TgwoxZvjwFHM1Jhz2fypK?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -222,7 +231,7 @@ const scenes=[
 const disc=[
  {n:'Filmmaking y edición',d:'Montaje, ritmo y rotulación para piezas audiovisuales y redes.',on:true},
  {n:'Música propia',d:'Producción, composición e interpretación como artista. También en Spotify.',on:true},
- {n:'Sonido para cine',d:'Captación, diseño sonoro y voces en off para cortometrajes.'},
+ {n:'Sonido para cine',d:'Captación, diseño sonoro y voces en off para cortometrajes.',on:true},
  {n:'Mezclas, grabaciones y beats',d:'Grabación, mezcla y mastering de proyectos musicales.'},
  {n:'Fotografía',d:'Selección de fotografías.'}
 ];
