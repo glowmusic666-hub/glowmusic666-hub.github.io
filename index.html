@@ -148,13 +148,14 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .car.row .slide .media{aspect-ratio:9/16;height:auto;min-height:0;padding:0}
 .car.row .slide.vert video{padding:0;object-fit:cover}
 .car.row .slide.vert .bd{display:none}
-.car.row .slide.igs .media{aspect-ratio:auto;flex:1;padding:0;background:#fff;align-items:flex-start}
-.car.row .slide.igs .instagram-media,.car.row .slide.igs iframe.instagram-media{max-width:none!important;flex:1 1 100%;border-radius:0!important}
 .car.row .slide figcaption{margin-top:auto;padding:14px 16px 16px}
 .car.row .slide figcaption b{font-size:16px}
 .car.row .count,.car.row .dots{display:none}
-.car.row .slide.igs .media{min-height:560px}
-.car.row .slide.tts .media{aspect-ratio:9/16}
+.car.row .slide .media,.car.row .slide.igs .media,.car.row .slide.tts .media{aspect-ratio:9/16;height:auto;min-height:0;padding:0;background:#000;display:block;overflow:hidden;position:relative}
+.car.row .igwrap{position:absolute;left:-22%;width:144%;top:var(--igtop,-51px)}
+.car.row .slide.igs .instagram-media,.car.row .slide.igs iframe.instagram-media{max-width:none!important;min-width:0!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.car.row .slide.tts iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 .car.row.fits .sideL,.car.row.fits .sideR,.car.row.fits .carnav{display:none}
 /* CREDITS */
 .credits{background:#000;text-align:center}
@@ -309,7 +310,7 @@ const works=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let vi=0;
 const slide=w=>{const id='v'+(vi++);let m;
-  if(w.ig)return `<figure class="slide igs"><div class="media"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
+  if(w.ig)return `<figure class="slide igs"><div class="media"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.tt)return `<figure class="slide tts"><div class="media"><iframe src="https://www.tiktok.com/player/v1/${esc(w.tt)}?music_info=0&description=0&rel=0" title="${esc(w.title)}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.yt)m=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button>`;
