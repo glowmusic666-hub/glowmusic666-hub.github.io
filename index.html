@@ -295,20 +295,27 @@ const slide=w=>{const id='v'+(vi++);let m;
 const stopAll=()=>{for(const v of document.querySelectorAll('.slide video'))v.pause();for(const f of document.querySelectorAll('.slide iframe'))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}};
 for(const car of document.querySelectorAll('.car[data-g]')){
   const items=works.filter(w=>w.g===car.dataset.g);
-  car.innerHTML=`<div class="track" tabindex="0" aria-label="Vídeos">${items.map(slide).join('')}</div>
+  const loop=items.length>1;
+  const seq=loop?[items[items.length-1],...items,items[0]]:items;
+  car.innerHTML=`<div class="track" tabindex="0" aria-label="Vídeos">${seq.map(slide).join('')}</div>
    <div class="sideL"><button class="arr" type="button" data-d="-1" aria-label="Anterior">←</button></div><div class="sideR"><button class="arr" type="button" data-d="1" aria-label="Siguiente">→</button></div>
    <div class="carnav"><div class="dots">${items.map((w,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${esc(w.title)}"></button>`).join('')}</div><span class="count"></span><div class="arrows"><button class="arr" type="button" data-d="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-d="1" aria-label="Siguiente">→</button></div></div>`;
-  if(items.length<2)car.classList.add('single');
-  const tr=car.querySelector('.track'),n=items.length;let cur=0;
-  let lock=0;
+  if(!loop)car.classList.add('single');
+  const tr=car.querySelector('.track'),n=items.length;let cur=0,lock=0,jt;
+  const W=()=>Math.max(1,tr.clientWidth);
+  const jump=pos=>{tr.style.scrollBehavior='auto';tr.scrollLeft=pos*W();requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.scrollBehavior=''}))};
   const show=i=>{if(i!==cur){cur=i;stopAll()}
     car.querySelectorAll('.dots button').forEach((d,j)=>d.setAttribute('aria-current',j===cur));
     car.querySelector('.count').textContent=`${cur+1} / ${n}`;};
-  const go=i=>{i=(i+n)%n;show(i);lock=Date.now()+900;tr.scrollTo({left:i*tr.clientWidth});};
-  const upd=()=>{if(Date.now()<lock)return;show(Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)))};
-  let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,120)},{passive:true});
+  const go=i=>{if(!loop)return;clearTimeout(jt);show((i+n)%n);lock=Date.now()+700;
+    tr.scrollTo({left:(i+1)*W(),behavior:'smooth'});
+    if(i>=n||i<0)jt=setTimeout(()=>jump(i>=n?1:n),650);};
+  const upd=()=>{if(!loop||Date.now()<lock)return;const p=Math.round(tr.scrollLeft/W());
+    if(p<=0){jump(n);show(n-1)}else if(p>=n+1){jump(1);show(0)}else show(p-1)};
+  let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,140)},{passive:true});
   car.addEventListener('click',e=>{const a=e.target.closest('.arr');if(a){go(cur+ +a.dataset.d);return}const d=e.target.closest('.dots button');if(d)go(+d.dataset.i)});
   tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  if(loop){jump(1);new ResizeObserver(()=>jump(cur+1)).observe(tr)}
   show(0);
 }
 document.addEventListener('click',e=>{
