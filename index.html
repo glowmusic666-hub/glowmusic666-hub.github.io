@@ -148,7 +148,8 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .car.row .slide .media{aspect-ratio:9/16;height:auto;min-height:0;padding:0}
 .car.row .slide.vert video{padding:0;object-fit:cover}
 .car.row .slide.vert .bd{display:none}
-.car.row .slide figcaption{margin-top:auto;padding:14px 16px 16px}
+.car.row .slide figcaption{margin-top:0;padding:14px 16px 16px;display:block}
+.car.row .slide figcaption>span{display:block;margin-top:4px}
 .car.row .slide figcaption b{font-size:16px}
 .car.row .count,.car.row .dots{display:none}
 .car.row .slide .media,.car.row .slide.igs .media,.car.row .slide.tts .media{aspect-ratio:9/16;height:auto;min-height:0;padding:0;background:#000;display:block;overflow:hidden;position:relative}
@@ -304,7 +305,7 @@ const works=[
  {g:'vert',ig:'https://www.instagram.com/p/DPegbd3jepr/',tag:'Colaboración',title:'Reel en colaboración',meta:'Instagram · @laurasanchezz.r'},
  {g:'vert',ig:'https://www.instagram.com/reel/DIBrjF5Iv-0/',tag:'Grabación',title:'"La Residencia"',meta:'UPV Campus Gandia'},
  {g:'vert',tt:'7189654387097193733',tag:'Interpretación / edición',title:'TikTok · @raval_prod',meta:'Grabación: Alex'},
- {g:'vert',ig:'https://www.instagram.com/p/DfpG26PO2WR/',tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Instagram'},
+ {g:'vert',src:'film1.mp4',poster:'film1.jpg',vert:true,tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Vídeo vertical para redes'},
  {g:'sound',yt:'jff4FdhzW78',tag:'Sonido para cine',title:'Por si te has olvidado (2025) · Tráiler oficial',meta:'Cortometraje'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
