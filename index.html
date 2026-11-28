@@ -111,6 +111,36 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt figcaption{padding:16px 18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
 .yt figcaption b{font-weight:600;font-size:17px}.yt figcaption span{color:var(--mut);font-size:14px}
+
+/* CAROUSEL */
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:0;scrollbar-width:none;border-radius:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;background:var(--bg2)}
+.slide .media{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.slide .media video,.slide .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.slide.vert .media{aspect-ratio:auto;height:min(78vh,720px)}
+.slide.vert .bd{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.45);transform:scale(1.1)}
+.slide.vert video{object-fit:contain;z-index:1;padding:16px}
+.slide .play{z-index:2}
+.slide figcaption{padding:18px 20px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.slide figcaption b{font-weight:600;font-size:clamp(18px,2vw,22px)}
+.slide figcaption span{color:var(--mut);font-size:14px}
+.carnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.arrows{display:flex;gap:10px}
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid rgba(241,239,234,.35);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.arr:hover,.arr:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.arr:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#3a3a3f;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--ink)}
+.count{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.car.single .carnav{display:none}
+.sideL,.sideR{position:absolute;top:calc(50% - 60px);z-index:3}
+.sideL{left:12px}.sideR{right:12px}
+.sideL .arr,.sideR .arr{background:rgba(10,10,11,.6);backdrop-filter:blur(6px)}
+.car.single .sideL,.car.single .sideR{display:none}
+@media(max-width:600px){.sideL,.sideR{display:none}.slide.vert .media{height:70vh}}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -144,7 +174,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
 <nav id="nav" aria-label="Principal">
   <a class="brand" href="#inicio">PEDRO HERRERA</a>
-  <div class="lk"><a href="#direccion">Dirección</a><a href="#videoclips">Videoclips</a><a href="#sonido">Sonido</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
+  <div class="lk"><a href="#videoclips">Videoclips</a><a href="#vertical">Vertical</a><a href="#musica">Música</a><a href="#sonido">Sonido</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
 </nav>
 
 <header class="hero" id="inicio">
@@ -153,22 +183,26 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
   <div class="in">
     <h1 class="disp">Pedro<br>Herrera</h1>
     <div class="sub"><span>Ingeniero de Telecomunicaciones</span><span>Comunicación Audiovisual</span><span>Sonido · Imagen · Música</span></div>
-    <div class="cta"><a class="btn fill" href="#trabajos">Ver trabajos</a><a class="btn" href="#cv">Trayectoria</a></div>
+    <div class="cta"><a class="btn fill" href="#videoclips">Ver trabajos</a><a class="btn" href="#cv">Trayectoria</a></div>
   </div>
   <span class="scrollcue" aria-hidden="true">Desliza ↓</span>
 </header>
 
 <section class="band" id="trabajos">
   <div class="wrap">
-    <div class="sec" id="direccion">
-      <div class="head"><h2 class="disp">Dirección / filmmaking / edición</h2><p>Dirección, planificación de cámara, luz y montaje.</p></div>
-      <div class="scenes" data-g="dir"></div>
+    <div class="sec" id="videoclips">
+      <div class="head"><h2 class="disp">Videoclips / dirección</h2><p>Videoclips en los que he trabajado o participado. Pasa con las flechas.</p></div>
+      <div class="car" data-g="clip"></div>
     </div>
 
-    <div class="sec" id="videoclips">
-      <div class="head"><h2 class="disp">Videoclips y música</h2><p>Videoclips, sesiones y mis temas como G.Low.</p></div>
-      <div class="scenes" data-g="clip"></div>
-      <div class="spot" id="spotify">
+    <div class="sec" id="vertical">
+      <div class="head"><h2 class="disp">Contenido vertical / redes</h2><p>Vídeos verticales para redes que he hecho o en los que he colaborado.</p></div>
+      <div class="car" data-g="vert"></div>
+    </div>
+
+    <div class="sec" id="musica">
+      <div class="head"><h2 class="disp">Música</h2><p>Mis temas como G.Low.</p></div>
+      <div class="spot" id="spotify" style="margin-top:0">
         <div><span class="tag">Música propia</span><h3>Escúchame en Spotify</h3><p>Mis temas como G.Low, directamente desde Spotify.</p><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Abrir en Spotify</a></div>
         <iframe title="G.Low en Spotify" src="https://open.spotify.com/embed/artist/6TgwoxZvjwFHM1Jhz2fypK?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
@@ -176,10 +210,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
     <div class="sec" id="sonido">
       <div class="head"><h2 class="disp">Sonido / edición de audio</h2><p>Sonido para cine, edición y tratamiento de audio.</p></div>
-      <figure class="yt" id="cine" style="margin:0">
-        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/jff4FdhzW78?rel=0" title="Por si te has olvidado · Tráiler oficial" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <figcaption><div><span class="tag">Sonido para cine</span><b>Por si te has olvidado (2025) · Tráiler oficial</b></div><span>Cortometraje · 2025</span></figcaption>
-      </figure>
+      <div class="car" data-g="sound"></div>
     </div>
 
     <div class="ig" id="redes" style="margin-top:clamp(40px,6vw,72px)">
@@ -247,23 +278,42 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 <script>
 {
 const works=[
- {g:'dir',c:'wide s8',src:'nocheazul.mp4',poster:'nocheazul.jpg',tag:'Dirección y edición',title:'"Noche Azul"',meta:'Videoclip'},
- {g:'dir',c:'tall s4',src:'film1.mp4',poster:'film1.jpg',tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Vídeo vertical para redes'},
- {g:'dir',c:'yt16 s12',yt:'S8Yyu6BLhXU',tag:'Filmmaker / edición',title:'"Salpicándonos" · videoclip',meta:'G.Low feat. Mikel Dass'},
- {g:'clip',c:'wide s12',src:'pensarenti.mp4',poster:'pensarenti.jpg',tag:'Videoclip · con Axx',title:'"Pensar en ti"',meta:'Axx, G.Low'},
- {g:'clip',c:'yt16 s6',yt:'S8Yyu6BLhXU',tag:'Videoclip · filmmaker / edición',title:'"Salpicándonos"',meta:'G.Low feat. Mikel Dass'},
- {g:'clip',c:'yt16 s6',yt:'sxsiV5qr9P4',tag:'Videoclip',title:'"Frágil"',meta:'NordiK, G.Low'},
- {g:'clip',c:'wide s6',src:'musica1.mp4',poster:'musica1.jpg',tag:'Videoclip · fragmento',title:'Cypher para Gutz',meta:''},
- {g:'clip',c:'wide s6',src:'nocheazul.mp4',poster:'nocheazul.jpg',tag:'Videoclip · dirección y edición',title:'"Noche Azul"',meta:''}
+ {g:'clip',yt:'S8Yyu6BLhXU',tag:'Filmmaker / edición',title:'"Salpicándonos"',meta:'G.Low feat. Mikel Dass'},
+ {g:'clip',src:'nocheazul.mp4',poster:'nocheazul.jpg',tag:'Dirección / edición',title:'"Noche Azul"',meta:'Videoclip'},
+ {g:'clip',src:'pensarenti.mp4',poster:'pensarenti.jpg',tag:'Artista · grabación de mi parte',title:'"Pensar en ti"',meta:'Axx, G.Low'},
+ {g:'clip',yt:'sxsiV5qr9P4',tag:'Artista',title:'"Frágil"',meta:'NordiK, G.Low'},
+ {g:'clip',src:'musica1.mp4',poster:'musica1.jpg',tag:'Artista',title:'Cypher para Gutz',meta:'Fragmento'},
+ {g:'vert',src:'film1.mp4',poster:'film1.jpg',vert:true,tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Vídeo vertical para redes'},
+ {g:'sound',yt:'jff4FdhzW78',tag:'Sonido para cine',title:'Por si te has olvidado (2025) · Tráiler oficial',meta:'Cortometraje'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let vi=0;
-for(const box of document.querySelectorAll('.scenes[data-g]')){
-  box.innerHTML=works.filter(w=>w.g===box.dataset.g).map(w=>{const id='v'+(vi++);if(w.yt)return `<figure class="scene ${w.c}"><div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;return `<figure class="scene ${w.c}"><div class="media">${w.c.includes('tall')?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`}).join('');
+const slide=w=>{const id='v'+(vi++);let m;
+  if(w.yt)m=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button>`;
+  return `<figure class="slide${w.vert?' vert':''}"><div class="media">${m}</div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`};
+const stopAll=()=>{for(const v of document.querySelectorAll('.slide video'))v.pause();for(const f of document.querySelectorAll('.slide iframe'))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}};
+for(const car of document.querySelectorAll('.car[data-g]')){
+  const items=works.filter(w=>w.g===car.dataset.g);
+  car.innerHTML=`<div class="track" tabindex="0" aria-label="Vídeos">${items.map(slide).join('')}</div>
+   <div class="sideL"><button class="arr" type="button" data-d="-1" aria-label="Anterior">←</button></div><div class="sideR"><button class="arr" type="button" data-d="1" aria-label="Siguiente">→</button></div>
+   <div class="carnav"><div class="dots">${items.map((w,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${esc(w.title)}"></button>`).join('')}</div><span class="count"></span><div class="arrows"><button class="arr" type="button" data-d="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-d="1" aria-label="Siguiente">→</button></div></div>`;
+  if(items.length<2)car.classList.add('single');
+  const tr=car.querySelector('.track'),n=items.length;let cur=0;
+  let lock=0;
+  const show=i=>{if(i!==cur){cur=i;stopAll()}
+    car.querySelectorAll('.dots button').forEach((d,j)=>d.setAttribute('aria-current',j===cur));
+    car.querySelector('.count').textContent=`${cur+1} / ${n}`;};
+  const go=i=>{i=(i+n)%n;show(i);lock=Date.now()+900;tr.scrollTo({left:i*tr.clientWidth});};
+  const upd=()=>{if(Date.now()<lock)return;show(Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)))};
+  let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,120)},{passive:true});
+  car.addEventListener('click',e=>{const a=e.target.closest('.arr');if(a){go(cur+ +a.dataset.d);return}const d=e.target.closest('.dots button');if(d)go(+d.dataset.i)});
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  show(0);
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.play');if(!b)return;
-  for(const v of document.querySelectorAll('.scene video'))if(v.id!==b.dataset.v)v.pause();
+  stopAll();
   const v=document.getElementById(b.dataset.v);v.controls=true;b.remove();v.play().catch(()=>{});
 });
 
