@@ -163,7 +163,8 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .car.row .slide.tts iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 .car.row.fits .sideL,.car.row.fits .sideR,.car.row.fits .carnav{display:none}
-.ytbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ytbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .8s}
+.ytbg.on{opacity:1}
 .ytbg iframe{position:absolute;top:50%;left:50%;width:max(100%,calc(100svh*16/9));height:max(100%,calc(100vw*9/16));transform:translate(-50%,-50%) scale(1.15);border:0}
 /* CREDITS */
 .credits{background:#000;text-align:center}
@@ -364,7 +365,20 @@ const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('ytbg').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/S8Yyu6BLhXU?start=15&autoplay=1&mute=1&controls=0&loop=1&playlist=S8Yyu6BLhXU&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3" title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>'}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const box=document.getElementById('ytbg');box.innerHTML='<div id="ytp"></div>';
+  window.onYouTubeIframeAPIReady=()=>{
+    const START=15;let poll;
+    const p=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:'S8Yyu6BLhXU',
+      playerVars:{autoplay:1,mute:1,controls:0,start:START,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,fs:0},
+      events:{
+        onReady:e=>{e.target.mute();e.target.playVideo();
+          poll=setInterval(()=>{try{const d=p.getDuration(),t=p.getCurrentTime();if(d&&t>d-2){p.seekTo(START,true)}}catch(_){}} ,400)},
+        onStateChange:e=>{box.classList.toggle('on',e.data===1);if(e.data===0){p.seekTo(START,true);p.playVideo()}}
+      }});
+  };
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+}
 
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pedro10llobat@gmail.com');cp.textContent='¡Copiado!'}catch(e){cp.textContent='pedro10llobat@gmail.com'}setTimeout(()=>cp.textContent='Copiar email',2500)});
