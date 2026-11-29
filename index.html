@@ -199,7 +199,8 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .ds figcaption{padding:16px 18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
 .ds figcaption b{font-weight:600;font-size:18px}
 .ds figcaption>span{color:var(--mut);font-size:14px}
-.igtile{flex:1;min-height:220px;display:grid;place-content:center;text-align:center;gap:6px;background:radial-gradient(circle at 30% 20%,#f58529 0,transparent 45%),radial-gradient(circle at 80% 30%,#dd2a7b 0,transparent 50%),radial-gradient(circle at 40% 90%,#8134af 0,transparent 55%),#2a1630}
+.igtile{flex:1;min-height:220px;display:grid;place-items:center;padding:clamp(24px,4vw,48px);background:radial-gradient(circle at 50% 45%,#3a3426 0,#1c1a16 70%)}
+.igtile img{width:min(85%,420px);height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
 .igname{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,4vw,52px);text-transform:uppercase;line-height:1;color:#fff}
 .ighandle{color:#fff;opacity:.85;font-size:15px}
 .igcap{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -287,7 +288,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
           <figcaption><div><span class="tag">Diseño de portada y contraportada</span><b>"Noche Azul" · EP de G.Low</b></div><span>Portada · contraportada</span></figcaption>
         </figure>
         <a class="ds ds-ig" href="https://www.instagram.com/fideuafest/">
-          <div class="igtile"><span class="igname">Fideuà Fest</span><span class="ighandle">@fideuafest</span></div>
+          <div class="igtile"><img src="fideua-logo.png" alt="Logo de Fideuà Fest" loading="lazy"></div>
           <div class="igcap"><span class="tag">Diseño gráfico · redes sociales</span><b>Fideuà Fest</b><p>Diseño completo de la imagen y los contenidos de su Instagram, hecho en equipo.</p><span class="btn fill" style="min-height:42px;font-size:14px">Ver en Instagram ↗</span></div>
         </a>
       </div>
