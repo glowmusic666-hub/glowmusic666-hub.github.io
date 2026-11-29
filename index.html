@@ -312,6 +312,7 @@ const works=[
  {g:'vert',ig:'https://www.instagram.com/reel/DIBrjF5Iv-0/',tag:'Grabación',title:'"La Residencia"',meta:'UPV Campus Gandia'},
  {g:'vert',unsq:true,ig:'https://www.instagram.com/p/DfpG26PO2WR/',tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Instagram · @pedrito_low'},
  {g:'vert',tt:'7189654387097193733',tag:'Interpretación / edición',title:'TikTok · @raval_prod',meta:'Grabación: Alex'},
+ {g:'sound',yt:'n_A7kmXcS-s',end:43,full:'https://www.youtube.com/watch?v=n_A7kmXcS-s',tag:'Sonido directo / mezcla / máster',title:'"Amargamente" · Polifest',meta:'Fragmento'},
  {g:'sound',yt:'jff4FdhzW78',tag:'Sonido para cine',title:'Por si te has olvidado (2025) · Tráiler oficial',meta:'Cortometraje'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -319,9 +320,9 @@ let vi=0;
 const slide=w=>{const id='v'+(vi++);let m;
   if(w.ig)return `<figure class="slide igs${w.fit?' fit':''}${w.unsq?' unsq':''}"><div class="media"${w.bg?` style="--bg:url(${w.bg})"`:''}><div class="igbox"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.tt)return `<figure class="slide tts"><div class="media"><iframe src="https://www.tiktok.com/player/v1/${esc(w.tt)}?music_info=0&description=0&rel=0" title="${esc(w.title)}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
-  if(w.yt)m=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  if(w.yt)m=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1${w.end?`&end=${+w.end}`:''}" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button>`;
-  return `<figure class="slide${w.vert?' vert':''}"><div class="media">${m}</div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`};
+  return `<figure class="slide${w.vert?' vert':''}"><div class="media">${m}</div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.full?`<a class="btn" href="${esc(w.full)}" style="min-height:40px;padding:0 16px;font-size:14px">Ver completo en YouTube ↗</a>`:(w.meta?`<span>${esc(w.meta)}</span>`:'')}</figcaption></figure>`};
 const stopAll=()=>{for(const v of document.querySelectorAll('.slide video'))v.pause();for(const f of document.querySelectorAll('.slide iframe'))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}};
 for(const car of document.querySelectorAll('.car[data-g]')){
   const items=works.filter(w=>w.g===car.dataset.g);
