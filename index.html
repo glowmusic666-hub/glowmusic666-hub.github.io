@@ -100,8 +100,8 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .spot h3{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,48px);text-transform:uppercase;line-height:1}
 .spot p{color:var(--mut);margin:10px 0 18px;max-width:36ch}
 .spot iframe{width:100%;height:352px;border:0;border-radius:12px;display:block}
-.spot.vo1{grid-template-columns:minmax(0,1fr) minmax(0,400px)}.spot.vo1 iframe{height:620px;background:#fff;border-radius:8px}.spot.vo{grid-template-columns:minmax(0,1fr)}.swipe{display:none}.vorow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}.spot.vo>div p{max-width:none;margin-bottom:0}.spot.vo iframe{width:100%;max-width:400px;margin:0 auto;height:620px;background:#fff;border-radius:8px}
-@media(max-width:860px){.vorow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*clamp(18px,3vw,32px));padding:0 clamp(18px,3vw,32px) 8px;scroll-padding:0 clamp(18px,3vw,32px)}.spot.vo .swipe{display:block;margin-top:6px;font-size:13px}.vorow iframe{flex:0 0 82%;max-width:360px;scroll-snap-align:start;margin:0}}
+.spot.vo1{grid-template-columns:minmax(0,1fr) minmax(0,400px)}.spot.vo1 iframe{height:620px;background:#fff;border-radius:8px}.spot.vo{grid-template-columns:minmax(0,1fr)}.swipe{display:none}.vorow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}.spot.vo>div p{max-width:none;margin-bottom:0}.vbox{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;overflow:hidden;border-radius:6px;background:#000;container-type:inline-size}.vbox iframe{position:absolute;border:0;left:-21.16cqw;width:142.32cqw;top:-54px;height:calc(54px + 178cqw + 420px)}
+@media(max-width:860px){.vorow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*clamp(18px,3vw,32px));padding:0 clamp(18px,3vw,32px) 8px;scroll-padding:0 clamp(18px,3vw,32px)}.spot.vo .swipe{display:block;margin-top:6px;font-size:13px}.vorow .vbox{flex:0 0 78%;max-width:330px;scroll-snap-align:start;margin:0}}
 @media(max-width:860px){.spot,.spot.vo,.spot.vo1{grid-template-columns:minmax(0,1fr)}}
 .ig{margin-top:clamp(14px,2vw,24px);background:var(--bg2);border-radius:4px;padding:clamp(18px,3vw,32px)}
 .ig .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -308,11 +308,11 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
       <div class="head"><h2 class="disp">Sound / audio editing</h2><p>Sound for film, foley, audio editing, post-production and voice-over.</p></div>
       <div class="car" data-g="sound"></div>
       <div class="spot vo" id="voiceover">
-        <div><span class="tag">Voice-over</span><h3>Brand voice-overs</h3><p>Voice-overs I recorded for a brand's social media videos.</p><p class="swipe">Swipe to see more →</p></div>
+        <div><span class="tag">Voice-over</span><h3>Brand voice-overs</h3><p>Voice-overs I recorded for Le Fromage Club's social media videos.</p><p class="swipe">Swipe to see more →</p></div>
         <div class="vorow">
-        <iframe title="Brand voice-over 1 on Instagram" src="https://www.instagram.com/p/C6mI1-pLgaI/embed/" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
-        <iframe title="Brand voice-over 2 on Instagram" src="https://www.instagram.com/p/C6CFPEBrurl/embed/" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
-        <iframe title="Brand voice-over 3 on Instagram" src="https://www.instagram.com/p/C8kTnLroDnH/embed/" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+        <div class="vbox"><iframe title="Brand voice-over 1 on Instagram" src="https://www.instagram.com/p/C6mI1-pLgaI/embed/" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
+        <div class="vbox"><iframe title="Brand voice-over 2 on Instagram" src="https://www.instagram.com/p/C6CFPEBrurl/embed/" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
+        <div class="vbox"><iframe title="Brand voice-over 3 on Instagram" src="https://www.instagram.com/p/C8kTnLroDnH/embed/" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
         </div>
       </div>
     </div>
@@ -567,6 +567,9 @@ let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passi
 lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(lbI+(d<0?1:-1));tx=null});
 
 
+
+const bgv=document.getElementById('bg');
+if(bgv&&matchMedia('(max-aspect-ratio:1/1)').matches){const A=2.8,B=5.9;const j=()=>{if(bgv.currentTime<A||bgv.currentTime>B)bgv.currentTime=A};bgv.addEventListener('loadedmetadata',j);bgv.addEventListener('timeupdate',j);if(bgv.readyState>0)j();}
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
