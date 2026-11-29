@@ -166,6 +166,32 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .endcard{position:absolute;inset:0;z-index:4;background:rgba(10,10,11,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
 .endcard[hidden]{display:none}
 .endcard p{margin:0;color:var(--mut);font-size:15px}
+.eng{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);background:var(--bg2);border-radius:6px;padding:clamp(16px,2.5vw,28px);align-items:start}
+.engmedia .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.engmedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.engmedia small{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+.engtxt h3{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,3.4vw,42px);text-transform:uppercase;line-height:1;margin:4px 0 14px}
+.engtxt p{color:#cfccc5;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{border-top:1px solid var(--line);padding-top:10px}
+.stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.stats span{color:var(--mut);font-size:13px}
+.eng .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.eng .chips span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;color:#d8d6d0}
+.press{display:grid;gap:8px}
+.press a{color:var(--ink);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:8px}
+.press a:hover,.press a:focus-visible{color:#fff;border-color:var(--ink)}
+.enggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(14px,2vw,24px)}
+.engbox{background:var(--bg2);border-radius:6px;padding:clamp(18px,2.4vw,26px)}
+.engbox h4{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--acc)}
+.engbox ul{margin:0;padding-left:18px;color:#cfccc5;font-size:15px}
+.engbox li{margin:0 0 8px}
+.engbox dl{margin:0;display:grid;gap:4px}
+.engbox dt{color:var(--mut);font-size:13px;margin-top:8px}
+.engbox dt:first-child{margin-top:0}
+.engbox dd{margin:0;font-size:15px}
+@media(max-width:900px){.eng,.enggrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -199,7 +225,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
 <nav id="nav" aria-label="Principal">
   <a class="brand" href="#inicio">PEDRO HERRERA</a>
-  <div class="lk"><a href="#videoclips">Videoclips</a><a href="#vertical">Vertical</a><a href="#musica">Música</a><a href="#sonido">Sonido</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
+  <div class="lk"><a href="#videoclips">Videoclips</a><a href="#vertical">Vertical</a><a href="#musica">Música</a><a href="#sonido">Sonido</a><a href="#ingenieria">Ingeniería</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
 </nav>
 
 <header class="hero" id="inicio">
@@ -236,6 +262,57 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
     <div class="sec" id="sonido">
       <div class="head"><h2 class="disp">Sonido / edición de audio</h2><p>Sonido para cine, edición y tratamiento de audio.</p></div>
       <div class="car" data-g="sound"></div>
+    </div>
+
+    <div class="sec" id="ingenieria">
+      <div class="head"><h2 class="disp">Ingeniería audiovisual / telecomunicaciones</h2><p>Integración de sistemas audiovisuales: de la instalación y la distribución de señal a la puesta en marcha.</p></div>
+
+      <article class="eng">
+        <div class="engmedia">
+          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/7y-g0PujU8g?rel=0" title="Roig Arena · LG España" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <small>Vídeo: LG España</small>
+        </div>
+        <div class="engtxt">
+          <span class="tag">Proyecto destacado · Nunsys × LG · 2025</span>
+          <h3>Roig Arena · Cartelería digital</h3>
+          <p>Co-liderazgo del equipo técnico que integró la cartelería digital del Roig Arena de Valencia: distribución de señal por <b>fibra</b> y por <b>IP</b> hasta los monitores, y gestión centralizada y <b>automatizada</b> de todos los envíos de contenido desde un único puesto.</p>
+          <div class="stats">
+            <div><b>≈500</b><span>pantallas de cartelería</span></div>
+            <div><b>Fibra + IP</b><span>distribución de señal</span></div>
+            <div><b>1</b><span>puesto de control centralizado</span></div>
+          </div>
+          <div class="chips"><span>Navori</span><span>LG</span><span>LYNX Technik yellobrik</span><span>Redes IP</span></div>
+          <div class="press"><span class="tag">En prensa</span>
+            <a href="https://www.nunsys.com/nunsys-group-lleva-la-tecnologia-audiovisual-al-siguiente-nivel-en-el-nuevo-roig-arena/">Nunsys · «Nunsys Group lleva la tecnología audiovisual al siguiente nivel en el nuevo Roig Arena» ↗</a>
+            <a href="https://www.channelpartner.es/negocio/nunsys-y-lg-despliegan-la-tecnologia-audiovisual-del-roig-arena/">Channel Partner · «Nunsys y LG despliegan la tecnología audiovisual del Roig Arena» ↗</a>
+            <a href="https://www.linkedin.com/posts/nunsys-innovaciaejn-tecnologaeda-ugcPost-7351940427169619970-NXeN/">Publicación de Nunsys en LinkedIn ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="enggrid">
+        <div class="engbox"><h4>Otros proyectos · Nunsys</h4><ul>
+          <li><b>Impresoras 3D</b> en centros de toda la Comunitat Valenciana: instalación y puesta en marcha del software.</li>
+          <li>Coordinación de instalaciones con <b>Raspberry Pi</b>.</li>
+          <li>Integración de <b>salas de reuniones</b> para diversos clientes.</li>
+          <li>Propuestas técnicas de preventa para universidades y centros, entre ellos <b>Berklee</b> (campus de Valencia).</li>
+          <li>Ingeniero de campo y preventa: asesoramiento a clientes, configuración de equipos y resolución de incidencias.</li>
+        </ul></div>
+        <div class="engbox"><h4>Tecnologías</h4><dl>
+          <dt>Audio</dt><dd>Dante, Q-SYS, Shure, Yamaha, Bose, Fonestar</dd>
+          <dt>Control y distribución</dt><dd>Crestron, Extron, LYNX Technik yellobrik</dd>
+          <dt>Vídeo y streaming</dt><dd>Blackmagic, OBS, vMix</dd>
+          <dt>Cartelería y pantallas</dt><dd>Navori, LG</dd>
+          <dt>Redes y señal</dt><dd>Certificación de cableado de red, audio y vídeo por IP, fibra, SDI / HDMI</dd>
+        </dl></div>
+        <div class="engbox"><h4>Certificaciones y formación</h4><ul>
+          <li><b>Dante Certification Level 1</b> · Audinate</li>
+          <li><b>PRL</b> · Prevención de riesgos laborales</li>
+          <li><b>Sonido para cine</b> · ESCAC</li>
+          <li>Formación técnica de fabricantes: <b>Bose</b> y <b>Fonestar</b></li>
+          <li>Grado en <b>Ingeniería de Telecomunicaciones</b> · UPV</li>
+        </ul></div>
+      </div>
     </div>
 
     <div class="ig" id="redes" style="margin-top:clamp(40px,6vw,72px)">
