@@ -154,7 +154,8 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .car.row .count,.car.row .dots{display:none}
 .car.row .slide .media,.car.row .slide.igs .media,.car.row .slide.tts .media{aspect-ratio:9/16;height:auto;min-height:0;padding:0;background:#000;display:block;overflow:hidden;position:relative}
 .car.row .igbox{position:absolute;inset:0}
-.car.row .fit .igbox{inset:auto 0;top:50%;transform:translateY(-50%);aspect-ratio:4/5;overflow:hidden}
+.car.row .fit .media{background:#000 var(--bg) center/cover no-repeat}
+.car.row .fit .igbox{inset:auto 0;top:50%;transform:translateY(-50%);aspect-ratio:4/4.97;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.6)}
 .car.row .fit .igwrap{left:0;width:100%}
 .car.row .igwrap{position:absolute;left:-22%;width:144%;top:var(--igtop,-55px);height:calc(100% + 400px)}
 .car.row .slide.igs .instagram-media,.car.row .slide.igs iframe.instagram-media{max-width:none!important;min-width:0!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
@@ -309,13 +310,13 @@ const works=[
  {g:'vert',ig:'https://www.instagram.com/p/DPegbd3jepr/',tag:'Colaboración',title:'Reel en colaboración',meta:'Instagram · @laurasanchezz.r'},
  {g:'vert',ig:'https://www.instagram.com/reel/DIBrjF5Iv-0/',tag:'Grabación',title:'"La Residencia"',meta:'UPV Campus Gandia'},
  {g:'vert',tt:'7189654387097193733',tag:'Interpretación / edición',title:'TikTok · @raval_prod',meta:'Grabación: Alex'},
- {g:'vert',fit:true,ig:'https://www.instagram.com/p/DfpG26PO2WR/',tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Instagram · @pedrito_low'},
+ {g:'vert',fit:true,bg:'adbg.jpg',ig:'https://www.instagram.com/p/DfpG26PO2WR/',tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Instagram · @pedrito_low'},
  {g:'sound',yt:'jff4FdhzW78',tag:'Sonido para cine',title:'Por si te has olvidado (2025) · Tráiler oficial',meta:'Cortometraje'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let vi=0;
 const slide=w=>{const id='v'+(vi++);let m;
-  if(w.ig)return `<figure class="slide igs${w.fit?' fit':''}"><div class="media"><div class="igbox"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
+  if(w.ig)return `<figure class="slide igs${w.fit?' fit':''}"><div class="media"${w.bg?` style="--bg:url(${w.bg})"`:''}><div class="igbox"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.tt)return `<figure class="slide tts"><div class="media"><iframe src="https://www.tiktok.com/player/v1/${esc(w.tt)}?music_info=0&description=0&rel=0" title="${esc(w.title)}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.yt)m=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button>`;
