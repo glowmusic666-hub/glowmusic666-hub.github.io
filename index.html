@@ -192,6 +192,21 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .engbox dd{margin:0;font-size:15px}
 @media(max-width:900px){.eng,.enggrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
+.dsgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);align-items:stretch}
+.ds{margin:0;background:var(--bg2);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}
+.covers img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ds figcaption{padding:16px 18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.ds figcaption b{font-weight:600;font-size:18px}
+.ds figcaption>span{color:var(--mut);font-size:14px}
+.igtile{flex:1;min-height:220px;display:grid;place-content:center;text-align:center;gap:6px;background:radial-gradient(circle at 30% 20%,#f58529 0,transparent 45%),radial-gradient(circle at 80% 30%,#dd2a7b 0,transparent 50%),radial-gradient(circle at 40% 90%,#8134af 0,transparent 55%),#2a1630}
+.igname{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,4vw,52px);text-transform:uppercase;line-height:1;color:#fff}
+.ighandle{color:#fff;opacity:.85;font-size:15px}
+.igcap{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.igcap b{font-size:18px;font-weight:600}
+.igcap p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.ds-ig:hover .btn,.ds-ig:focus-visible .btn{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:860px){.dsgrid{grid-template-columns:minmax(0,1fr)}}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -225,7 +240,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
 <nav id="nav" aria-label="Principal">
   <a class="brand" href="#inicio">PEDRO HERRERA</a>
-  <div class="lk"><a href="#videoclips">Videoclips</a><a href="#vertical">Vertical</a><a href="#musica">Música</a><a href="#sonido">Sonido</a><a href="#ingenieria">Ingeniería</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
+  <div class="lk"><a href="#videoclips">Videoclips</a><a href="#vertical">Vertical</a><a href="#musica">Música</a><a href="#sonido">Sonido</a><a href="#diseno">Diseño</a><a href="#ingenieria">Ingeniería</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
 </nav>
 
 <header class="hero" id="inicio">
@@ -262,6 +277,20 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
     <div class="sec" id="sonido">
       <div class="head"><h2 class="disp">Sonido / edición de audio</h2><p>Sonido para cine, edición y tratamiento de audio.</p></div>
       <div class="car" data-g="sound"></div>
+    </div>
+
+    <div class="sec" id="diseno">
+      <div class="head"><h2 class="disp">Diseño</h2><p>Diseño gráfico para música y eventos.</p></div>
+      <div class="dsgrid">
+        <figure class="ds ds-cover">
+          <div class="covers"><img src="nocheazul-portada.jpg" alt="Portada del EP Noche Azul" loading="lazy"><img src="nocheazul-contraportada.jpg" alt="Contraportada del EP Noche Azul con el título y la lista de canciones" loading="lazy"></div>
+          <figcaption><div><span class="tag">Diseño de portada y contraportada</span><b>"Noche Azul" · EP de G.Low</b></div><span>Portada · contraportada</span></figcaption>
+        </figure>
+        <a class="ds ds-ig" href="https://www.instagram.com/fideuafest/">
+          <div class="igtile"><span class="igname">Fideuà Fest</span><span class="ighandle">@fideuafest</span></div>
+          <div class="igcap"><span class="tag">Diseño gráfico · redes sociales</span><b>Fideuà Fest</b><p>Diseño completo de la imagen y los contenidos de su Instagram, hecho en equipo.</p><span class="btn fill" style="min-height:42px;font-size:14px">Ver en Instagram ↗</span></div>
+        </a>
+      </div>
     </div>
 
     <div class="sec" id="ingenieria">
