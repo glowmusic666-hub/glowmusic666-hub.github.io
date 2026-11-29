@@ -204,7 +204,6 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 </nav>
 
 <header class="hero" id="inicio">
-  <img class="poster" src="https://i.ytimg.com/vi/S8Yyu6BLhXU/maxres2.jpg" alt="">
   <div class="ytbg" id="ytbg" aria-hidden="true"></div>
   <div class="in">
     <h1 class="disp">Pedro<br>Herrera</h1>
@@ -369,7 +368,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const box=document.getElementById('ytbg');box.innerHTML='<div id="ytp"></div>';
   window.onYouTubeIframeAPIReady=()=>{
-    const START=32;let poll;
+    const START=18;let poll;
     const p=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:'S8Yyu6BLhXU',
       playerVars:{autoplay:1,mute:1,controls:0,start:START,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,fs:0},
       events:{
