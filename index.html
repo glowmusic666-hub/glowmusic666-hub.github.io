@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -208,6 +208,29 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .igcap p{margin:0 0 10px;color:var(--mut);font-size:14px}
 .ds-ig:hover .btn,.ds-ig:focus-visible .btn{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:860px){.dsgrid{grid-template-columns:minmax(0,1fr)}}
+.ptabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.ptabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ptabs button span{color:var(--mut);font-size:13px;margin-left:4px}
+.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ptabs button[aria-selected=true] span{color:var(--bg);opacity:.6}
+.ptabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pgrid{columns:4 220px;column-gap:10px}
+.pgrid[hidden]{display:none}
+.pgrid button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:var(--bg2);border-radius:4px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.pgrid img{display:block;width:100%;height:auto;transition:transform .4s,opacity .3s}
+.pgrid button:hover img,.pgrid button:focus-visible img{transform:scale(1.03)}
+.pgrid button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pgrid.bts{columns:4 200px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.96);display:grid;grid-template-rows:1fr auto;place-items:center;padding:clamp(12px,3vw,40px)}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100svh - 120px);object-fit:contain;border-radius:3px}
+.lb .lbbar{display:flex;align-items:center;gap:14px;padding-top:12px;color:var(--mut);font-size:14px}
+.lb .arr{background:rgba(20,20,22,.8)}
+.lb .x{position:absolute;top:14px;right:14px}
+.lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:14px}.lb .nx{right:14px}
+@media(max-width:600px){.pgrid{columns:2 140px;column-gap:6px}.pgrid button{margin-bottom:6px}.lb .pv,.lb .nx{top:auto;bottom:14px;transform:none}}
+@media(prefers-reduced-motion:reduce){.pgrid img{transition:none}}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -239,9 +262,9 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 <body>
 <div class="grain" aria-hidden="true"></div>
 
-<nav id="nav" aria-label="Principal">
+<nav id="nav" aria-label="Main">
   <a class="brand" href="#inicio">PEDRO HERRERA</a>
-  <div class="lk"><a href="#videoclips">Videoclips</a><a href="#vertical">Vertical</a><a href="#musica">Música</a><a href="#sonido">Sonido</a><a href="#diseno">Diseño</a><a href="#ingenieria">Ingeniería</a><a href="#sobre-mi">Sobre mí</a><a href="#cv">Trayectoria</a><a href="#contacto">Contacto</a></div>
+  <div class="lk"><a href="#videoclips">Music videos</a><a href="#vertical">Vertical</a><a href="#musica">Music</a><a href="#sonido">Sound</a><a href="#diseno">Design</a><a href="#photography">Photography</a><a href="#bts">Behind the scenes</a><a href="#ingenieria">Engineering</a><a href="#sobre-mi">About</a><a href="#cv">Experience</a><a href="#contacto">Contact</a></div>
 </nav>
 
 <header class="hero" id="inicio">
@@ -249,104 +272,119 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
   <video id="bg" autoplay muted loop playsinline poster="hero-hd.jpg" aria-hidden="true"><source src="hero-hd.mp4" type="video/mp4"></video>
   <div class="in">
     <h1 class="disp">Pedro<br>Herrera</h1>
-    <div class="sub"><span>Ingeniero de Telecomunicaciones</span><span>Comunicación Audiovisual</span><span>Sonido · Imagen · Música</span></div>
-    <div class="cta"><a class="btn fill" href="#videoclips">Ver trabajos</a><a class="btn" href="#cv">Trayectoria</a></div>
+    <div class="sub"><span>Telecommunications Engineer</span><span>Audiovisual Communication</span><span>Sound · Image · Music</span></div>
+    <div class="cta"><a class="btn fill" href="#videoclips">See my work</a><a class="btn" href="#cv">Experience</a></div>
   </div>
-  <span class="scrollcue" aria-hidden="true">Desliza ↓</span>
+  <span class="scrollcue" aria-hidden="true">Scroll ↓</span>
 </header>
 
 <section class="band" id="trabajos">
   <div class="wrap">
     <div class="sec" id="videoclips">
-      <div class="head"><h2 class="disp">Videoclips / dirección</h2><p>Videoclips en los que he trabajado o participado. Pasa con las flechas.</p></div>
+      <div class="head"><h2 class="disp">Music videos / directing</h2><p>Music videos I have worked on or featured in. Use the arrows to browse.</p></div>
       <div class="car" data-g="clip"></div>
     </div>
 
     <div class="sec" id="vertical">
-      <div class="head"><h2 class="disp">Contenido vertical / redes</h2><p>Vídeos verticales para redes que he hecho o en los que he colaborado.</p></div>
+      <div class="head"><h2 class="disp">Vertical content / social</h2><p>Vertical videos for social media that I made or collaborated on.</p></div>
       <div class="car" data-g="vert"></div>
     </div>
 
     <div class="sec" id="musica">
-      <div class="head"><h2 class="disp">Música</h2><p>Mis temas como G.Low.</p></div>
+      <div class="head"><h2 class="disp">Music</h2><p>My songs as G.Low.</p></div>
       <div class="spot" id="spotify" style="margin-top:0">
-        <div><span class="tag">Música propia</span><h3>Escúchame en Spotify</h3><p>Mis temas como G.Low, directamente desde Spotify.</p><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Abrir en Spotify</a></div>
-        <iframe title="G.Low en Spotify" src="https://open.spotify.com/embed/artist/6TgwoxZvjwFHM1Jhz2fypK?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div><span class="tag">Original music</span><h3>Listen on Spotify</h3><p>My songs as G.Low, straight from Spotify.</p><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Open in Spotify</a></div>
+        <iframe title="G.Low on Spotify" src="https://open.spotify.com/embed/artist/6TgwoxZvjwFHM1Jhz2fypK?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
     </div>
 
     <div class="sec" id="sonido">
-      <div class="head"><h2 class="disp">Sonido / edición de audio</h2><p>Sonido para cine, edición y tratamiento de audio.</p></div>
+      <div class="head"><h2 class="disp">Sound / audio editing</h2><p>Sound for film, audio editing and post-production.</p></div>
       <div class="car" data-g="sound"></div>
     </div>
 
     <div class="sec" id="diseno">
-      <div class="head"><h2 class="disp">DISEÑO</h2><p>Diseño gráfico para música y eventos.</p></div>
+      <div class="head"><h2 class="disp">Design</h2><p>Graphic design for music and events.</p></div>
       <div class="dsgrid">
         <figure class="ds ds-cover">
-          <div class="covers"><img src="nocheazul-portada.jpg" alt="Portada del EP Noche Azul" loading="lazy"><img src="nocheazul-contraportada.jpg" alt="Contraportada del EP Noche Azul con el título y la lista de canciones" loading="lazy"></div>
-          <figcaption><div><span class="tag">Diseño de portada y contraportada</span><b>"Noche Azul" · EP de G.Low</b></div><span>Portada · contraportada</span></figcaption>
+          <div class="covers"><img src="nocheazul-portada.jpg" alt="Noche Azul EP front cover" loading="lazy"><img src="nocheazul-contraportada.jpg" alt="Noche Azul EP back cover with title and track list" loading="lazy"></div>
+          <figcaption><div><span class="tag">Front and back cover design</span><b>"Noche Azul" · G.Low EP</b></div><span>Front · back</span></figcaption>
         </figure>
         <a class="ds ds-ig" href="https://www.instagram.com/fideuafest/">
-          <div class="igtile"><img src="fideua-logo.png" alt="Logo de Fideuà Fest" loading="lazy"></div>
-          <div class="igcap"><span class="tag">Diseño gráfico · redes sociales</span><b>Fideuà Fest</b><p>Diseño completo de la imagen y los contenidos de su Instagram, hecho en equipo.</p><span class="btn fill" style="min-height:42px;font-size:14px">Ver en Instagram ↗</span></div>
+          <div class="igtile"><img src="fideua-logo.png" alt="Fideuà Fest logo" loading="lazy"></div>
+          <div class="igcap"><span class="tag">Graphic design · social media</span><b>Fideuà Fest</b><p>Full visual identity and Instagram content, made as a team.</p><span class="btn fill" style="min-height:42px;font-size:14px">View on Instagram ↗</span></div>
         </a>
       </div>
     </div>
 
+    <div class="sec" id="photography">
+      <div class="head"><h2 class="disp">Photography</h2><p>Film and digital: street, travel, live music, events and studio.</p></div>
+      <div class="ptabs" role="tablist">
+        <button type="button" role="tab" data-pg="an" aria-selected="true">Analog <span>47</span></button>
+        <button type="button" role="tab" data-pg="dg" aria-selected="false">Digital <span>40</span></button>
+      </div>
+      <div class="pgrid" id="pg-an" data-g="an"></div>
+      <div class="pgrid" id="pg-dg" data-g="dg" hidden></div>
+    </div>
+
+    <div class="sec" id="bts">
+      <div class="head"><h2 class="disp">Behind the scenes</h2><p>On set: boom, recorder and camera.</p></div>
+      <div class="pgrid bts" data-g="bt"></div>
+    </div>
+
     <div class="sec" id="ingenieria">
-      <div class="head"><h2 class="disp">Ingeniería audiovisual / telecomunicaciones</h2><p>Integración de sistemas audiovisuales: de la instalación y la distribución de señal a la puesta en marcha.</p></div>
+      <div class="head"><h2 class="disp">AV engineering / telecommunications</h2><p>Audiovisual systems integration: from installation and signal distribution to commissioning.</p></div>
 
       <article class="eng">
         <div class="engmedia">
           <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/7y-g0PujU8g?rel=0" title="Roig Arena · LG España" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <small>Vídeo: LG España</small>
+          <small>Video: LG España</small>
         </div>
         <div class="engtxt">
-          <span class="tag">Proyecto destacado · Nunsys × LG · 2025</span>
-          <h3>Roig Arena · Cartelería digital</h3>
-          <p>Co-liderazgo del equipo técnico que integró la cartelería digital del Roig Arena de Valencia: distribución de señal por <b>fibra</b> y por <b>IP</b> hasta los monitores, y gestión centralizada y <b>automatizada</b> de todos los envíos de contenido desde un único puesto.</p>
+          <span class="tag">Featured project · Nunsys × LG · 2025</span>
+          <h3>Roig Arena · Digital signage</h3>
+          <p>Co-led the technical team that integrated the digital signage at Roig Arena, Valencia: <b>fiber</b> and <b>IP</b> signal distribution to every display, and centralized, <b>automated</b> content delivery from a single control station.</p>
           <div class="stats">
-            <div><b>≈500</b><span>pantallas de cartelería</span></div>
-            <div><b>Fibra + IP</b><span>distribución de señal</span></div>
-            <div><b>1</b><span>puesto de control centralizado</span></div>
+            <div><b>≈500</b><span>signage displays</span></div>
+            <div><b>Fiber + IP</b><span>signal distribution</span></div>
+            <div><b>1</b><span>centralized control station</span></div>
           </div>
-          <div class="chips"><span>Navori</span><span>LG</span><span>LYNX Technik yellobrik</span><span>Redes IP</span></div>
-          <div class="press"><span class="tag">En prensa</span>
-            <a href="https://www.nunsys.com/nunsys-group-lleva-la-tecnologia-audiovisual-al-siguiente-nivel-en-el-nuevo-roig-arena/">Nunsys · «Nunsys Group lleva la tecnología audiovisual al siguiente nivel en el nuevo Roig Arena» ↗</a>
-            <a href="https://www.channelpartner.es/negocio/nunsys-y-lg-despliegan-la-tecnologia-audiovisual-del-roig-arena/">Channel Partner · «Nunsys y LG despliegan la tecnología audiovisual del Roig Arena» ↗</a>
-            <a href="https://www.linkedin.com/posts/nunsys-innovaciaejn-tecnologaeda-ugcPost-7351940427169619970-NXeN/">Publicación de Nunsys en LinkedIn ↗</a>
+          <div class="chips"><span>Navori</span><span>LG</span><span>LYNX Technik yellobrik</span><span>IP networks</span></div>
+          <div class="press"><span class="tag">In the press</span>
+            <a href="https://www.nunsys.com/nunsys-group-lleva-la-tecnologia-audiovisual-al-siguiente-nivel-en-el-nuevo-roig-arena/">Nunsys · «Nunsys Group lleva la tecnología audiovisual al siguiente nivel en el nuevo Roig Arena» (Spanish) ↗</a>
+            <a href="https://www.channelpartner.es/negocio/nunsys-y-lg-despliegan-la-tecnologia-audiovisual-del-roig-arena/">Channel Partner · «Nunsys y LG despliegan la tecnología audiovisual del Roig Arena» (Spanish) ↗</a>
+            <a href="https://www.linkedin.com/posts/nunsys-innovaciaejn-tecnologaeda-ugcPost-7351940427169619970-NXeN/">Nunsys post on LinkedIn ↗</a>
           </div>
         </div>
       </article>
 
       <div class="enggrid">
-        <div class="engbox"><h4>Otros proyectos · Nunsys</h4><ul>
-          <li><b>Impresoras 3D</b> en centros de toda la Comunitat Valenciana: instalación y puesta en marcha del software.</li>
-          <li>Coordinación de instalaciones con <b>Raspberry Pi</b>.</li>
-          <li>Integración de <b>salas de reuniones</b> para diversos clientes.</li>
-          <li>Propuestas técnicas de preventa para universidades y centros, entre ellos <b>Berklee</b> (campus de Valencia).</li>
-          <li>Ingeniero de campo y preventa: asesoramiento a clientes, configuración de equipos y resolución de incidencias.</li>
+        <div class="engbox"><h4>Other projects · Nunsys</h4><ul>
+          <li><b>3D printers</b> for schools and centers across the Valencia region: installation and software setup.</li>
+          <li>Coordinated <b>Raspberry Pi</b> installations.</li>
+          <li><b>Meeting room</b> integration for a range of clients.</li>
+          <li>Pre-sales technical proposals for universities and venues, including <b>Berklee</b> (Valencia campus).</li>
+          <li>Field and pre-sales engineer: client consulting, equipment setup and troubleshooting.</li>
         </ul></div>
-        <div class="engbox"><h4>Tecnologías</h4><dl>
+        <div class="engbox"><h4>Technologies</h4><dl>
           <dt>Audio</dt><dd>Dante, Q-SYS, Shure, Yamaha, Bose, Fonestar</dd>
-          <dt>Control y distribución</dt><dd>Crestron, Extron, LYNX Technik yellobrik</dd>
-          <dt>Vídeo y streaming</dt><dd>Blackmagic, OBS, vMix</dd>
-          <dt>Cartelería y pantallas</dt><dd>Navori, LG</dd>
-          <dt>Redes y señal</dt><dd>Certificación de cableado de red, audio y vídeo por IP, fibra, SDI / HDMI</dd>
+          <dt>Control and distribution</dt><dd>Crestron, Extron, LYNX Technik yellobrik</dd>
+          <dt>Video and streaming</dt><dd>Blackmagic, OBS, vMix</dd>
+          <dt>Signage and displays</dt><dd>Navori, LG</dd>
+          <dt>Networks and signal</dt><dd>Network cable certification, AV over IP, fiber, SDI / HDMI</dd>
         </dl></div>
-        <div class="engbox"><h4>Certificaciones y formación</h4><ul>
+        <div class="engbox"><h4>Certifications and training</h4><ul>
           <li><b>Dante Certification Level 1</b> · Audinate</li>
-          <li><b>PRL</b> · Prevención de riesgos laborales</li>
-          <li><b>Sonido para cine</b> · ESCAC</li>
-          <li>Formación técnica de fabricantes: <b>Bose</b> y <b>Fonestar</b></li>
-          <li>Grado en <b>Ingeniería de Telecomunicaciones</b> · UPV</li>
+          <li><b>PRL</b> · Occupational health and safety</li>
+          <li><b>Sound for film</b> · ESCAC</li>
+          <li>Manufacturer technical training: <b>Bose</b> and <b>Fonestar</b></li>
+          <li>BSc in <b>Telecommunications Engineering</b> · UPV</li>
         </ul></div>
       </div>
     </div>
 
     <div class="ig" id="redes" style="margin-top:clamp(40px,6vw,72px)">
-      <div class="top" style="margin:0"><div><span class="tag">Redes sociales</span><h3>Sígueme</h3></div>
+      <div class="top" style="margin:0"><div><span class="tag">Social media</span><h3>Follow me</h3></div>
         <div class="cta" style="margin:0"><a class="btn fill" href="https://www.instagram.com/pedrito_low/">Instagram · @pedrito_low</a><a class="btn" href="https://open.spotify.com/artist/6TgwoxZvjwFHM1Jhz2fypK">Spotify · G.Low</a></div>
       </div>
     </div>
@@ -355,94 +393,95 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
 <section class="band" id="sobre-mi" style="padding-top:0">
   <div class="wrap intro">
-    <img src="pedro.jpg" alt="Retrato de Pedro Herrera">
+    <img src="pedro.jpg" alt="Portrait of Pedro Herrera">
     <div>
-      <p class="big">Me muevo entre la técnica y la creatividad: integro sistemas audiovisuales, grabo, mezclo y edito.</p>
-      <p>Soy graduado en Telecomunicaciones y en Comunicación Audiovisual por la Universitat Politècnica de València. He trabajado como ingeniero de integración audiovisual en Nunsys, donde llevé la puesta en marcha de la cartelería digital del Roig Arena, y en estudio con proyectos de cine, música y contenido para redes.</p>
-      <p>Me encanta explicar las cosas de forma sencilla y acompañar a clientes y artistas sin perfil técnico, con un trato cercano y paciente.</p>
+      <p class="big">I work where technology meets creativity: I integrate AV systems, record, mix and edit.</p>
+      <p>I hold degrees in Telecommunications and Audiovisual Communication from the Universitat Politècnica de València. I have worked as an AV integration engineer at Nunsys, where I helped launch the digital signage at Roig Arena, and in the studio on film, music and social media projects.</p>
+      <p>I love explaining things simply and guiding clients and artists without a technical background, with a friendly, patient approach.</p>
     </div>
   </div>
 </section>
 
 <section class="band credits" id="cv">
-  <h2 class="disp">Trayectoria</h2>
+  <h2 class="disp">Experience</h2>
 
-  <div class="blk"><span>Experiencia</span>
-    <div class="role"><h3>Ingeniero de integración audiovisual</h3><div class="who">Nunsys <em>· Jun 2025 – Jun 2026</em></div><p>Ingeniero de campo y preventa: asesoramiento técnico a clientes, configuración de equipos y resolución de incidencias.</p></div>
-    <div class="role"><h3>Responsable de integración de cartelería digital · Roig Arena</h3><div class="who">Nunsys <em>· Jun 2025 – Oct 2025</em></div><p>Puesta en marcha de la cartelería digital del Roig Arena: configuración de pantallas y sistemas de vídeo, coordinación con varios equipos y plazos ajustados.</p></div>
-    <div class="role"><h3>Ingeniero de sonido en estudio</h3><div class="who">Cine y música</div><p>Cortometrajes, voces en off para redes y estudios sobre captación y tratamiento del sonido. Grabación, mezcla y mastering con Ableton y otros DAW, explicando el proceso a artistas sin perfil técnico.</p></div>
+  <div class="blk"><span>Work</span>
+    <div class="role"><h3>AV Integration Engineer</h3><div class="who">Nunsys <em>· Jun 2025 – Jun 2026</em></div><p>Field and pre-sales engineer: technical consulting for clients, equipment setup and troubleshooting.</p></div>
+    <div class="role"><h3>Digital Signage Integration Lead · Roig Arena</h3><div class="who">Nunsys <em>· Jun 2025 – Oct 2025</em></div><p>Launch of the Roig Arena digital signage: display and video system setup, coordinating several teams on tight deadlines.</p></div>
+    <div class="role"><h3>Studio Sound Engineer</h3><div class="who">Film and music</div><p>Short films, voice-overs for social media and studies on sound capture and processing. Recording, mixing and mastering in Ableton and other DAWs, walking non-technical artists through the process.</p></div>
   </div>
 
-  <div class="blk"><span>Formación</span>
+  <div class="blk"><span>Education</span>
     <div class="pairs">
-      <div><span>Grado en Telecomunicaciones</span><span>Universitat Politècnica de València</span></div>
-      <div><span>Grado en Comunicación Audiovisual</span><span>Universitat Politècnica de València</span></div>
-      <div><span>Competencias digitales aplicadas al sonido cinematográfico</span><span>ESCAC</span></div>
+      <div><span>BSc Telecommunications Engineering</span><span>Universitat Politècnica de València</span></div>
+      <div><span>BA Audiovisual Communication</span><span>Universitat Politècnica de València</span></div>
+      <div><span>Digital skills for film sound</span><span>ESCAC</span></div>
     </div>
   </div>
 
-  <div class="blk"><span>Herramientas</span>
+  <div class="blk"><span>Tools</span>
     <div class="pairs">
-      <div><span>Audio</span><span>Ableton Live y otros DAW</span></div>
-      <div><span>Vídeo</span><span>Adobe, DaVinci Resolve, CapCut</span></div>
-      <div><span>Sistemas</span><span>Dispositivos, redes y sistemas audiovisuales</span></div>
+      <div><span>Audio</span><span>Ableton Live and other DAWs</span></div>
+      <div><span>Video</span><span>Adobe, DaVinci Resolve, CapCut</span></div>
+      <div><span>Systems</span><span>Devices, networks and AV systems</span></div>
     </div>
   </div>
 
-  <div class="blk" style="margin-bottom:0"><span>Idiomas</span>
+  <div class="blk" style="margin-bottom:0"><span>Languages</span>
     <div class="pairs">
-      <div><span>Español · Valenciano</span><span>Nativo</span></div>
-      <div><span>Inglés</span><span>B2</span></div>
+      <div><span>Spanish · Valencian</span><span>Native</span></div>
+      <div><span>English</span><span>B2</span></div>
     </div>
   </div>
 </section>
 
 <section class="band end" id="contacto">
   <div>
-    <h2 class="disp">Hablemos</h2>
-    <p>Disponible para proyectos de integración audiovisual, sonido, edición y producción musical.</p>
-    <div class="cta"><button class="btn fill" id="copy" type="button">Copiar email</button><a class="btn" href="https://www.instagram.com/pedrito_low/">Instagram @pedrito_low</a></div>
+    <h2 class="disp">Let's talk</h2>
+    <p>Available for AV integration, sound, editing and music production projects.</p>
+    <div class="cta"><button class="btn fill" id="copy" type="button">Copy email</button><a class="btn" href="https://www.instagram.com/pedrito_low/">Instagram @pedrito_low</a></div>
     <a class="mail" href="mailto:pedro10llobat@gmail.com">pedro10llobat@gmail.com</a>
   </div>
 </section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="arr x" type="button" aria-label="Close">✕</button><button class="arr pv" type="button" aria-label="Previous">←</button><img alt=""><button class="arr nx" type="button" aria-label="Next">→</button><div class="lbbar"><span class="lbc"></span></div></div>
 <footer><span>© 2026 Pedro Herrera</span><span>Valencia</span></footer>
 
 <script>
 {
 const works=[
- {g:'clip',yt:'S8Yyu6BLhXU',tag:'Filmmaker / edición',title:'"Salpicándonos"',meta:'G.Low feat. Mikel Dass'},
- {g:'clip',yt:'6xAZO1wh5o4',tag:'Dirección / edición',title:'"Noche Azul" (intro)',meta:'G.Low, Meseguer'},
- {g:'clip',src:'pensarenti.mp4',poster:'pensarenti.jpg',tag:'Artista · grabación de mi parte',title:'"Pensar en ti"',meta:'Axx, G.Low'},
- {g:'clip',yt:'sxsiV5qr9P4',tag:'Artista',title:'"Frágil"',meta:'NordiK, G.Low'},
- {g:'clip',src:'musica1.mp4',poster:'musica1.jpg',tag:'Artista',title:'Cypher para Gutz',meta:'Fragmento'},
- {g:'vert',ig:'https://www.instagram.com/reel/DVd7JBRjPB6/',tag:'Grabación / interpretación / edición',title:'Detrás de "Frágil" · episodio 1',meta:'Vlog · Instagram'},
- {g:'vert',ig:'https://www.instagram.com/reel/DVlZfG-DGUF/',tag:'Contenido propio',title:'Detrás de "Frágil" · episodio 2',meta:'Instagram · @pedrito_low'},
- {g:'vert',ig:'https://www.instagram.com/reel/DNBTRVbNSxv/',tag:'Contenido propio',title:'Reel',meta:'Instagram · @pedrito_low'},
- {g:'vert',ig:'https://www.instagram.com/p/DPegbd3jepr/',tag:'Colaboración',title:'Reel en colaboración',meta:'Instagram · @laurasanchezz.r'},
- {g:'vert',ig:'https://www.instagram.com/reel/DIBrjF5Iv-0/',tag:'Grabación',title:'"La Residencia"',meta:'UPV Campus Gandia'},
- {g:'vert',unsq:true,ig:'https://www.instagram.com/p/DfpG26PO2WR/',tag:'Edición de vídeo',title:'Publicidad de playlist G.Low',meta:'Instagram · @pedrito_low'},
- {g:'vert',tt:'7189654387097193733',tag:'Interpretación / edición',title:'TikTok · @raval_prod',meta:'Grabación: Alex'},
- {g:'sound',yt:'jff4FdhzW78',tag:'Sonido para cine',title:'Por si te has olvidado (2025) · Tráiler oficial',meta:'Cortometraje'},
- {g:'sound',yt:'n_A7kmXcS-s',end:43,full:'https://www.youtube.com/watch?v=n_A7kmXcS-s',tag:'Sonido directo / mezcla / máster',title:'"Amargamente" · Polifest',meta:'Fragmento'},
- {g:'sound',yt:'XdQf11fOqMo',tag:'Sonido / edición de sonido',title:'"Gente como tú" · Spot Cáritas',meta:'Cáritas Gandia · Campus Gandia UPV'}
+ {g:'clip',yt:'S8Yyu6BLhXU',tag:'Filmmaker / editing',title:'"Salpicándonos"',meta:'G.Low feat. Mikel Dass'},
+ {g:'clip',yt:'6xAZO1wh5o4',tag:'Director / editor',title:'"Noche Azul" (intro)',meta:'G.Low, Meseguer'},
+ {g:'clip',src:'pensarenti.mp4',poster:'pensarenti.jpg',tag:'Artist · recorded my part',title:'"Pensar en ti"',meta:'Axx, G.Low'},
+ {g:'clip',yt:'sxsiV5qr9P4',tag:'Artist',title:'"Frágil"',meta:'NordiK, G.Low'},
+ {g:'clip',src:'musica1.mp4',poster:'musica1.jpg',tag:'Artist',title:'Cypher for Gutz',meta:'Excerpt'},
+ {g:'vert',ig:'https://www.instagram.com/reel/DVd7JBRjPB6/',tag:'Filming / performance / editing',title:'Behind "Frágil" · episode 1',meta:'Vlog · Instagram'},
+ {g:'vert',ig:'https://www.instagram.com/reel/DVlZfG-DGUF/',tag:'Original content',title:'Behind "Frágil" · episode 2',meta:'Instagram · @pedrito_low'},
+ {g:'vert',ig:'https://www.instagram.com/reel/DNBTRVbNSxv/',tag:'Original content',title:'Reel',meta:'Instagram · @pedrito_low'},
+ {g:'vert',ig:'https://www.instagram.com/p/DPegbd3jepr/',tag:'Collaboration',title:'Collab reel',meta:'Instagram · @laurasanchezz.r'},
+ {g:'vert',ig:'https://www.instagram.com/reel/DIBrjF5Iv-0/',tag:'Filming',title:'"La Residencia"',meta:'UPV Campus Gandia'},
+ {g:'vert',unsq:true,ig:'https://www.instagram.com/p/DfpG26PO2WR/',tag:'Video editing',title:'G.Low playlist promo',meta:'Instagram · @pedrito_low'},
+ {g:'vert',tt:'7189654387097193733',tag:'Performance / editing',title:'TikTok · @raval_prod',meta:'Filmed by Alex'},
+ {g:'sound',yt:'jff4FdhzW78',tag:'Sound for film',title:'Por si te has olvidado (2025) · Official trailer',meta:'Short film'},
+ {g:'sound',yt:'n_A7kmXcS-s',end:43,full:'https://www.youtube.com/watch?v=n_A7kmXcS-s',tag:'Location sound / mix / master',title:'"Amargamente" · Polifest',meta:'Excerpt'},
+ {g:'sound',yt:'XdQf11fOqMo',tag:'Sound / sound editing',title:'"Gente como tú" · Cáritas ad',meta:'Cáritas Gandia · Campus Gandia UPV'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let vi=0;
 const slide=w=>{const id='v'+(vi++);let m;
-  if(w.ig)return `<figure class="slide igs${w.fit?' fit':''}${w.unsq?' unsq':''}"><div class="media"${w.bg?` style="--bg:url(${w.bg})"`:''}><div class="igbox"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
+  if(w.ig)return `<figure class="slide igs${w.fit?' fit':''}${w.unsq?' unsq':''}"><div class="media"${w.bg?` style="--bg:url(${w.bg})"`:''}><div class="igbox"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">View on Instagram</a></blockquote></div></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.tt)return `<figure class="slide tts"><div class="media"><iframe src="https://www.tiktok.com/player/v1/${esc(w.tt)}?music_info=0&description=0&rel=0" title="${esc(w.title)}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
-  if(w.yt)m=`${w.end?`<div class="endcard" hidden><p>Esto es solo un fragmento</p><a class="btn fill" href="${esc(w.full)}">Ver completo en YouTube ↗</a><button class="btn replay" type="button">Volver a ver</button></div>`:''}<iframe ${w.end?`data-end="${+w.end}"`:''} src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${w.end?`&end=${+w.end}`:''}" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-  else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button>`;
-  return `<figure class="slide${w.vert?' vert':''}"><div class="media">${m}</div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.full?`<a class="btn" href="${esc(w.full)}" style="min-height:40px;padding:0 16px;font-size:14px">Ver completo en YouTube ↗</a>`:(w.meta?`<span>${esc(w.meta)}</span>`:'')}</figcaption></figure>`};
+  if(w.yt)m=`${w.end?`<div class="endcard" hidden><p>This is just an excerpt</p><a class="btn fill" href="${esc(w.full)}">Watch the full video on YouTube ↗</a><button class="btn replay" type="button">Watch again</button></div>`:''}<iframe ${w.end?`data-end="${+w.end}"`:''} src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${w.end?`&end=${+w.end}`:''}" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Play ${esc(w.title)}"><i></i></button>`;
+  return `<figure class="slide${w.vert?' vert':''}"><div class="media">${m}</div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.full?`<a class="btn" href="${esc(w.full)}" style="min-height:40px;padding:0 16px;font-size:14px">Watch full video on YouTube ↗</a>`:(w.meta?`<span>${esc(w.meta)}</span>`:'')}</figcaption></figure>`};
 const stopAll=()=>{for(const v of document.querySelectorAll('.slide video'))v.pause();for(const f of document.querySelectorAll('.slide iframe'))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}};
 for(const car of document.querySelectorAll('.car[data-g]')){
   const items=works.filter(w=>w.g===car.dataset.g);
   const row=car.dataset.g==='vert';if(row)car.classList.add('row');
   const loop=!row&&items.length>1;
   const seq=loop?[items[items.length-1],...items,items[0]]:items;
-  car.innerHTML=`<div class="track" tabindex="0" aria-label="Vídeos">${seq.map(slide).join('')}</div>
-   <div class="sideL"><button class="arr" type="button" data-d="-1" aria-label="Anterior">←</button></div><div class="sideR"><button class="arr" type="button" data-d="1" aria-label="Siguiente">→</button></div>
-   <div class="carnav"><div class="dots">${items.map((w,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${esc(w.title)}"></button>`).join('')}</div><span class="count"></span><div class="arrows"><button class="arr" type="button" data-d="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-d="1" aria-label="Siguiente">→</button></div></div>`;
+  car.innerHTML=`<div class="track" tabindex="0" aria-label="Videos">${seq.map(slide).join('')}</div>
+   <div class="sideL"><button class="arr" type="button" data-d="-1" aria-label="Previous">←</button></div><div class="sideR"><button class="arr" type="button" data-d="1" aria-label="Next">→</button></div>
+   <div class="carnav"><div class="dots">${items.map((w,i)=>`<button type="button" data-i="${i}" aria-label="Go to ${esc(w.title)}"></button>`).join('')}</div><span class="count"></span><div class="arrows"><button class="arr" type="button" data-d="-1" aria-label="Previous">←</button><button class="arr" type="button" data-d="1" aria-label="Next">→</button></div></div>`;
   if(!loop&&!row)car.classList.add('single');
   const tr=car.querySelector('.track'),n=items.length;let cur=0,lock=0,jt;
   const W=()=>Math.max(1,tr.clientWidth);
@@ -482,6 +521,27 @@ document.addEventListener('click',e=>{
   const v=document.getElementById(b.dataset.v);v.controls=true;b.remove();v.play().catch(()=>{});
 });
 
+const PH={"an":[["an01.jpg",1400,928],["an02.jpg",1400,928],["an03.jpg",1400,928],["an04.jpg",1400,939],["an05.jpg",1400,939],["an06.jpg",1400,939],["an07.jpg",1400,939],["an08.jpg",1400,939],["an09.jpg",1400,939],["an10.jpg",1400,939],["an11.jpg",1400,939],["an12.jpg",1400,939],["an13.jpg",1400,939],["an14.jpg",1400,939],["an15.jpg",1400,939],["an16.jpg",1400,939],["an17.jpg",1400,939],["an18.jpg",1400,939],["an19.jpg",1400,939],["an20.jpg",1400,939],["an21.jpg",1400,939],["an22.jpg",928,1400],["an23.jpg",928,1400],["an24.jpg",928,1400],["an25.jpg",928,1400],["an26.jpg",1400,928],["an27.jpg",1400,933],["an28.jpg",1400,936],["an29.jpg",1400,936],["an30.jpg",1400,936],["an31.jpg",936,1400],["an32.jpg",1400,936],["an33.jpg",1400,936],["an34.jpg",1400,936],["an35.jpg",1400,936],["an36.jpg",1400,936],["an37.jpg",1400,933],["an38.jpg",1400,933],["an39.jpg",1400,928],["an40.jpg",1400,928],["an41.jpg",1400,928],["an42.jpg",1400,928],["an43.jpg",1400,928],["an44.jpg",1400,928],["an45.jpg",1400,928],["an46.jpg",1400,928],["an47.jpg",1400,928]],"dg":[["dg01.jpg",787,1400],["dg02.jpg",787,1400],["dg03.jpg",1400,788],["dg04.jpg",787,1400],["dg05.jpg",1400,933],["dg06.jpg",1400,933],["dg07.jpg",1400,933],["dg08.jpg",933,1400],["dg09.jpg",1400,933],["dg10.jpg",933,1400],["dg11.jpg",933,1400],["dg12.jpg",933,1400],["dg13.jpg",1400,933],["dg14.jpg",933,1400],["dg15.jpg",933,1400],["dg16.jpg",933,1400],["dg17.jpg",1400,933],["dg18.jpg",933,1400],["dg19.jpg",1400,933],["dg20.jpg",1400,933],["dg21.jpg",933,1400],["dg22.jpg",933,1400],["dg23.jpg",933,1400],["dg24.jpg",933,1400],["dg25.jpg",933,1400],["dg26.jpg",933,1400],["dg27.jpg",933,1400],["dg28.jpg",933,1400],["dg29.jpg",1400,933],["dg30.jpg",933,1400],["dg31.jpg",933,1400],["dg32.jpg",933,1400],["dg33.jpg",933,1400],["dg34.jpg",933,1400],["dg35.jpg",933,1400],["dg36.jpg",933,1400],["dg37.jpg",933,1400],["dg38.jpg",933,1400],["dg39.jpg",933,1400],["dg40.jpg",933,1400]],"bt":[["bt01.jpg",1050,1400],["bt02.jpg",1050,1400],["bt03.jpg",787,1400],["bt04.jpg",938,1400]]};
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('.lbc');let lbSet=[],lbI=0,lbFrom=null;
+const lbShow=i=>{lbI=(i+lbSet.length)%lbSet.length;lbi.src='photos/'+lbSet[lbI][0];lbc.textContent=`${lbI+1} / ${lbSet.length}`;};
+const lbOpen=(g,i,btn)=>{lbSet=PH[g];lbFrom=btn;lb.hidden=false;document.body.style.overflow='hidden';lbShow(i);lb.querySelector('.x').focus()};
+const lbClose=()=>{lb.hidden=true;document.body.style.overflow='';lbi.removeAttribute('src');if(lbFrom)lbFrom.focus()};
+for(const gEl of document.querySelectorAll('.pgrid[data-g]')){
+  const g=gEl.dataset.g, alt={an:'Analog photograph',dg:'Digital photograph',bt:'Pedro Herrera behind the scenes'}[g];
+  gEl.innerHTML=PH[g].map((p,i)=>`<button type="button" data-i="${i}" aria-label="Open photo ${i+1}"><img src="photos/${p[0]}" width="${p[1]}" height="${p[2]}" loading="lazy" decoding="async" alt="${alt} ${i+1}"></button>`).join('');
+  gEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)lbOpen(g,+b.dataset.i,b)});
+}
+for(const t of document.querySelectorAll('.ptabs button'))t.addEventListener('click',()=>{
+  for(const o of document.querySelectorAll('.ptabs button'))o.setAttribute('aria-selected',o===t);
+  document.getElementById('pg-an').hidden=t.dataset.pg!=='an';document.getElementById('pg-dg').hidden=t.dataset.pg!=='dg';});
+lb.querySelector('.x').addEventListener('click',lbClose);
+lb.querySelector('.pv').addEventListener('click',()=>lbShow(lbI-1));
+lb.querySelector('.nx').addEventListener('click',()=>lbShow(lbI+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbShow(lbI+1);if(e.key==='ArrowLeft')lbShow(lbI-1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(lbI+(d<0?1:-1));tx=null});
+
 
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
@@ -491,7 +551,7 @@ const bg=document.getElementById('bg');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){bg.removeAttribute('autoplay');bg.pause()}
 
 const cp=document.getElementById('copy');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pedro10llobat@gmail.com');cp.textContent='¡Copiado!'}catch(e){cp.textContent='pedro10llobat@gmail.com'}setTimeout(()=>cp.textContent='Copiar email',2500)});
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pedro10llobat@gmail.com');cp.textContent='Copied!'}catch(e){cp.textContent='pedro10llobat@gmail.com'}setTimeout(()=>cp.textContent='Copy email',2500)});
 }
 </script>
 </body>
