@@ -167,6 +167,7 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .ytbg.on{transition:opacity .9s}
 .ytbg.on{opacity:1}
 .ytbg iframe{position:absolute;top:50%;left:50%;width:max(100%,calc(100svh*16/9));height:max(100%,calc(100vw*9/16));transform:translate(-50%,-50%) scale(1.15);border:0}
+.hero .heroblur{filter:blur(22px) brightness(.75) saturate(1.1);transform:scale(1.15)}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -204,6 +205,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 </nav>
 
 <header class="hero" id="inicio">
+  <img class="poster heroblur" src="https://i.ytimg.com/vi/S8Yyu6BLhXU/maxres1.jpg" alt="">
   <div class="ytbg" id="ytbg" aria-hidden="true"></div>
   <div class="in">
     <h1 class="disp">Pedro<br>Herrera</h1>
