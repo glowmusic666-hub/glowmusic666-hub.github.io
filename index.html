@@ -364,7 +364,7 @@ const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('ytbg').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/S8Yyu6BLhXU?autoplay=1&mute=1&controls=0&loop=1&playlist=S8Yyu6BLhXU&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3" title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>'}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('ytbg').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/S8Yyu6BLhXU?start=15&autoplay=1&mute=1&controls=0&loop=1&playlist=S8Yyu6BLhXU&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3" title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>'}
 
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pedro10llobat@gmail.com');cp.textContent='¡Copiado!'}catch(e){cp.textContent='pedro10llobat@gmail.com'}setTimeout(()=>cp.textContent='Copiar email',2500)});
