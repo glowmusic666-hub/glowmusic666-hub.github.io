@@ -163,6 +163,9 @@ a.drow:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .car.row .slide.tts iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 .car.row.fits .sideL,.car.row.fits .sideR,.car.row.fits .carnav{display:none}
+.endcard{position:absolute;inset:0;z-index:4;background:rgba(10,10,11,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.endcard[hidden]{display:none}
+.endcard p{margin:0;color:var(--mut);font-size:15px}
 /* CREDITS */
 .credits{background:#000;text-align:center}
 .credits h2{font-size:clamp(44px,7vw,96px);text-transform:uppercase;margin-bottom:clamp(32px,5vw,64px)}
@@ -320,7 +323,7 @@ let vi=0;
 const slide=w=>{const id='v'+(vi++);let m;
   if(w.ig)return `<figure class="slide igs${w.fit?' fit':''}${w.unsq?' unsq':''}"><div class="media"${w.bg?` style="--bg:url(${w.bg})"`:''}><div class="igbox"><div class="igwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(w.ig)}?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:8px;margin:0;padding:0;width:100%"><a href="${esc(w.ig)}">Ver en Instagram</a></blockquote></div></div></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
   if(w.tt)return `<figure class="slide tts"><div class="media"><iframe src="https://www.tiktok.com/player/v1/${esc(w.tt)}?music_info=0&description=0&rel=0" title="${esc(w.title)}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.meta?`<span>${esc(w.meta)}</span>`:''}</figcaption></figure>`;
-  if(w.yt)m=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1${w.end?`&end=${+w.end}`:''}" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  if(w.yt)m=`${w.end?`<div class="endcard" hidden><p>Esto es solo un fragmento</p><a class="btn fill" href="${esc(w.full)}">Ver completo en YouTube ↗</a><button class="btn replay" type="button">Volver a ver</button></div>`:''}<iframe ${w.end?`data-end="${+w.end}"`:''} src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}?rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${w.end?`&end=${+w.end}`:''}" title="${esc(w.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   else m=`${w.vert?`<div class="bd" style="background-image:url(${w.poster})"></div>`:''}<video id="${id}" preload="none" playsinline poster="${w.poster}"><source src="${w.src}" type="video/mp4"></video><button class="play" type="button" data-v="${id}" aria-label="Reproducir ${esc(w.title)}"><i></i></button>`;
   return `<figure class="slide${w.vert?' vert':''}"><div class="media">${m}</div><figcaption><div><span class="tag">${esc(w.tag)}</span><b>${esc(w.title)}</b></div>${w.full?`<a class="btn" href="${esc(w.full)}" style="min-height:40px;padding:0 16px;font-size:14px">Ver completo en YouTube ↗</a>`:(w.meta?`<span>${esc(w.meta)}</span>`:'')}</figcaption></figure>`};
 const stopAll=()=>{for(const v of document.querySelectorAll('.slide video'))v.pause();for(const f of document.querySelectorAll('.slide iframe'))try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}};
@@ -352,6 +355,19 @@ for(const car of document.querySelectorAll('.car[data-g]')){
   show(0);
 }
 if(works.some(w=>w.ig)){const igs=document.createElement('script');igs.async=true;igs.src='https://www.instagram.com/embed.js';document.body.appendChild(igs)}
+
+if(document.querySelector('iframe[data-end]')){
+  window.onYouTubeIframeAPIReady=()=>{
+    for(const f of document.querySelectorAll('iframe[data-end]')){
+      const end=+f.dataset.end,card=f.parentElement.querySelector('.endcard');let iv;
+      const pl=new YT.Player(f,{events:{onStateChange:e=>{clearInterval(iv);
+        if(e.data===1){card.hidden=true;iv=setInterval(()=>{try{if(pl.getCurrentTime()>=end){pl.pauseVideo();clearInterval(iv);card.hidden=false}}catch(_){}} ,250)}
+        if(e.data===0){card.hidden=false}}}});
+      card.querySelector('.replay').addEventListener('click',()=>{card.hidden=true;pl.seekTo(0,true);pl.playVideo()});
+    }
+  };
+  const sa=document.createElement('script');sa.src='https://www.youtube.com/iframe_api';document.head.appendChild(sa);
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('.play');if(!b)return;
   stopAll();
