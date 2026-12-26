@@ -39,7 +39,7 @@ nav .lk a:hover,nav .lk a:focus-visible{color:#fff;text-decoration:underline;tex
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-aspect-ratio:1/1){.hero video,.hero .poster{object-position:4% center}}
+@media(max-aspect-ratio:1/1){.hero video,.hero .poster{object-position:center top}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.2) 30%,rgba(10,10,11,.8) 58%,rgba(10,10,11,.96) 76%,var(--bg) 88%)}
 .hero .in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,7vh,80px)}
 .hero h1{font-size:clamp(64px,14vw,200px);text-transform:uppercase}
@@ -270,7 +270,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
 <nav id="nav" aria-label="Main">
   <a class="brand" href="#inicio">PEDRO HERRERA</a>
-  <div class="lk"><a href="#videoclips">Music videos</a><a href="#vertical">Vertical</a><a href="#musica">Music</a><a href="#sonido">Sound</a><a href="#diseno">Design</a><a href="#photography">Photography</a><a href="#bts">Behind the scenes</a><a href="#ingenieria">Engineering</a><a href="#sobre-mi">About</a><a href="#cv">Experience</a><a href="#contacto">Contact</a></div>
+  <div class="lk"><a href="#ingenieria">Engineering</a><a href="#videoclips">Music videos</a><a href="#vertical">Vertical</a><a href="#musica">Music</a><a href="#sonido">Sound</a><a href="#diseno">Design</a><a href="#photography">Photography</a><a href="#bts">Behind the scenes</a><a href="#sobre-mi">About</a><a href="#cv">Experience</a><a href="#contacto">Contact</a></div>
 </nav>
 
 <header class="hero" id="inicio">
@@ -279,13 +279,64 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
   <div class="in">
     <h1 class="disp">Pedro<br>Herrera</h1>
     <div class="sub"><span>Telecommunications Engineer</span><span>Audiovisual Communication</span><span>Sound · Image · Music</span></div>
-    <div class="cta"><a class="btn fill" href="#videoclips">See my work</a><a class="btn" href="#cv">Experience</a></div>
+    <div class="cta"><a class="btn fill" href="#trabajos">See my work</a><a class="btn" href="#cv">Experience</a></div>
   </div>
   <span class="scrollcue" aria-hidden="true">Scroll ↓</span>
 </header>
 
 <section class="band" id="trabajos">
   <div class="wrap">
+    <div class="sec" id="ingenieria">
+      <div class="head"><h2 class="disp">AV engineering / telecommunications</h2><p>Audiovisual systems integration: from installation and signal distribution to commissioning.</p></div>
+
+      <article class="eng">
+        <div class="engmedia">
+          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/7y-g0PujU8g?rel=0" title="Roig Arena · LG España" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <small>Video: LG España</small>
+        </div>
+        <div class="engtxt">
+          <span class="tag">Featured project · Nunsys × LG · 2025</span>
+          <h3>Roig Arena · Digital signage</h3>
+          <p>Co-led the technical team that integrated the digital signage at Roig Arena, Valencia: <b>fiber</b> and <b>IP</b> signal distribution to every display, and centralized, <b>automated</b> content delivery from a single control station.</p>
+          <div class="stats">
+            <div><b>≈500</b><span>signage displays</span></div>
+            <div><b>Fiber + IP</b><span>signal distribution</span></div>
+            <div><b>1</b><span>centralized control station</span></div>
+          </div>
+          <div class="chips"><span>Navori</span><span>LG</span><span>LYNX Technik yellobrik</span><span>IP networks</span></div>
+          <div class="press"><span class="tag">In the press</span>
+            <a href="https://www.nunsys.com/nunsys-group-lleva-la-tecnologia-audiovisual-al-siguiente-nivel-en-el-nuevo-roig-arena/">Nunsys · «Nunsys Group lleva la tecnología audiovisual al siguiente nivel en el nuevo Roig Arena» (Spanish) ↗</a>
+            <a href="https://www.channelpartner.es/negocio/nunsys-y-lg-despliegan-la-tecnologia-audiovisual-del-roig-arena/">Channel Partner · «Nunsys y LG despliegan la tecnología audiovisual del Roig Arena» (Spanish) ↗</a>
+            <a href="https://www.linkedin.com/posts/nunsys-innovaciaejn-tecnologaeda-ugcPost-7351940427169619970-NXeN/">Nunsys post on LinkedIn ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="enggrid">
+        <div class="engbox"><h4>Other projects · Nunsys</h4><ul>
+          <li><b>3D printers</b> for schools and centers across the Valencia region: installation and software setup.</li>
+          <li>Coordinated <b>Raspberry Pi</b> installations.</li>
+          <li><b>Meeting room</b> integration for a range of clients.</li>
+          <li>Pre-sales technical proposals for universities and venues, including <b>Berklee</b> (Valencia campus).</li>
+          <li>Field and pre-sales engineer: client consulting, equipment setup and troubleshooting.</li>
+        </ul></div>
+        <div class="engbox"><h4>Technologies</h4><dl>
+          <dt>Audio</dt><dd>Dante, Q-SYS, Shure, Yamaha, Bose, Fonestar</dd>
+          <dt>Control and distribution</dt><dd>Crestron, Extron, LYNX Technik yellobrik</dd>
+          <dt>Video and streaming</dt><dd>Blackmagic, OBS, vMix</dd>
+          <dt>Signage and displays</dt><dd>Navori, LG</dd>
+          <dt>Networks and signal</dt><dd>Network cable certification, AV over IP, fiber, SDI / HDMI</dd>
+        </dl></div>
+        <div class="engbox"><h4>Certifications and training</h4><ul>
+          <li><b>Dante Certification Level 1</b> · Audinate</li>
+          <li><b>PRL</b> · Occupational health and safety</li>
+          <li><b>Sound for film</b> · ESCAC</li>
+          <li>Manufacturer technical training: <b>Bose</b> and <b>Fonestar</b></li>
+          <li>BSc in <b>Telecommunications Engineering</b> · UPV</li>
+        </ul></div>
+      </div>
+    </div>
+
     <div class="sec" id="videoclips">
       <div class="head"><h2 class="disp">Music videos / directing</h2><p>Music videos I have worked on or featured in. Use the arrows to browse.</p></div>
       <div class="car" data-g="clip"></div>
@@ -344,57 +395,6 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
     <div class="sec" id="bts">
       <div class="head"><h2 class="disp">Behind the scenes</h2><p>On set: boom, recorder and camera.</p></div>
       <div class="pgrid bts" data-g="bt"></div>
-    </div>
-
-    <div class="sec" id="ingenieria">
-      <div class="head"><h2 class="disp">AV engineering / telecommunications</h2><p>Audiovisual systems integration: from installation and signal distribution to commissioning.</p></div>
-
-      <article class="eng">
-        <div class="engmedia">
-          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/7y-g0PujU8g?rel=0" title="Roig Arena · LG España" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <small>Video: LG España</small>
-        </div>
-        <div class="engtxt">
-          <span class="tag">Featured project · Nunsys × LG · 2025</span>
-          <h3>Roig Arena · Digital signage</h3>
-          <p>Co-led the technical team that integrated the digital signage at Roig Arena, Valencia: <b>fiber</b> and <b>IP</b> signal distribution to every display, and centralized, <b>automated</b> content delivery from a single control station.</p>
-          <div class="stats">
-            <div><b>≈500</b><span>signage displays</span></div>
-            <div><b>Fiber + IP</b><span>signal distribution</span></div>
-            <div><b>1</b><span>centralized control station</span></div>
-          </div>
-          <div class="chips"><span>Navori</span><span>LG</span><span>LYNX Technik yellobrik</span><span>IP networks</span></div>
-          <div class="press"><span class="tag">In the press</span>
-            <a href="https://www.nunsys.com/nunsys-group-lleva-la-tecnologia-audiovisual-al-siguiente-nivel-en-el-nuevo-roig-arena/">Nunsys · «Nunsys Group lleva la tecnología audiovisual al siguiente nivel en el nuevo Roig Arena» (Spanish) ↗</a>
-            <a href="https://www.channelpartner.es/negocio/nunsys-y-lg-despliegan-la-tecnologia-audiovisual-del-roig-arena/">Channel Partner · «Nunsys y LG despliegan la tecnología audiovisual del Roig Arena» (Spanish) ↗</a>
-            <a href="https://www.linkedin.com/posts/nunsys-innovaciaejn-tecnologaeda-ugcPost-7351940427169619970-NXeN/">Nunsys post on LinkedIn ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="enggrid">
-        <div class="engbox"><h4>Other projects · Nunsys</h4><ul>
-          <li><b>3D printers</b> for schools and centers across the Valencia region: installation and software setup.</li>
-          <li>Coordinated <b>Raspberry Pi</b> installations.</li>
-          <li><b>Meeting room</b> integration for a range of clients.</li>
-          <li>Pre-sales technical proposals for universities and venues, including <b>Berklee</b> (Valencia campus).</li>
-          <li>Field and pre-sales engineer: client consulting, equipment setup and troubleshooting.</li>
-        </ul></div>
-        <div class="engbox"><h4>Technologies</h4><dl>
-          <dt>Audio</dt><dd>Dante, Q-SYS, Shure, Yamaha, Bose, Fonestar</dd>
-          <dt>Control and distribution</dt><dd>Crestron, Extron, LYNX Technik yellobrik</dd>
-          <dt>Video and streaming</dt><dd>Blackmagic, OBS, vMix</dd>
-          <dt>Signage and displays</dt><dd>Navori, LG</dd>
-          <dt>Networks and signal</dt><dd>Network cable certification, AV over IP, fiber, SDI / HDMI</dd>
-        </dl></div>
-        <div class="engbox"><h4>Certifications and training</h4><ul>
-          <li><b>Dante Certification Level 1</b> · Audinate</li>
-          <li><b>PRL</b> · Occupational health and safety</li>
-          <li><b>Sound for film</b> · ESCAC</li>
-          <li>Manufacturer technical training: <b>Bose</b> and <b>Fonestar</b></li>
-          <li>BSc in <b>Telecommunications Engineering</b> · UPV</li>
-        </ul></div>
-      </div>
     </div>
 
     <div class="ig" id="redes" style="margin-top:clamp(40px,6vw,72px)">
@@ -569,7 +569,7 @@ lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[
 
 
 const bgv=document.getElementById('bg');
-if(bgv&&matchMedia('(max-aspect-ratio:1/1)').matches){const A=2.8,B=5.9;const j=()=>{if(bgv.currentTime<A||bgv.currentTime>B)bgv.currentTime=A};bgv.addEventListener('loadedmetadata',j);bgv.addEventListener('timeupdate',j);if(bgv.readyState>0)j();}
+if(bgv&&matchMedia('(max-aspect-ratio:1/1)').matches){bgv.poster='hero-m.jpg';const ps=document.querySelector('.hero .poster');if(ps)ps.src='hero-m.jpg';bgv.src='hero-m.mp4';bgv.load();bgv.play&&bgv.play().catch(()=>{});}
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
