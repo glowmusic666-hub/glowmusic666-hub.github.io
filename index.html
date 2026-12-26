@@ -276,7 +276,8 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;display:flex;j
 
 <header class="hero" id="inicio">
   <img class="poster" src="hero-hd.jpg" alt="">
-  <video id="bg" autoplay muted loop playsinline poster="hero-hd.jpg" aria-hidden="true"><source src="hero-hd.mp4" type="video/mp4"></video>
+  <video id="bg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <script>(function(){var v=document.getElementById('bg'),m=matchMedia('(max-aspect-ratio:1/1)').matches;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.poster=m?'hero-m.jpg':'hero-hd.jpg';if(m){var p=document.querySelector('.hero .poster');if(p)p.src='hero-m.jpg';}v.src=m?'hero-m.mp4':'hero-hd.mp4';function go(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){});}}v.addEventListener('canplay',go);v.addEventListener('pause',function(){setTimeout(go,300)});document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});['touchstart','scroll','click'].forEach(function(e){addEventListener(e,go,{passive:true,once:true})});go();})();</script>
   <div class="in">
     <h1 class="disp">Pedro<br>Herrera</h1>
     <div class="sub"><span>Telecommunications Engineer</span><span>Audiovisual Communication</span><span>Sound · Image · Music</span></div>
@@ -570,7 +571,7 @@ lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[
 
 
 const bgv=document.getElementById('bg');
-if(bgv&&matchMedia('(max-aspect-ratio:1/1)').matches){bgv.poster='hero-m.jpg';const ps=document.querySelector('.hero .poster');if(ps)ps.src='hero-m.jpg';bgv.src='hero-m.mp4';bgv.load();bgv.play&&bgv.play().catch(()=>{});}
+
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
